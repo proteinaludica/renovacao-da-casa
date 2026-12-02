@@ -218,7 +218,7 @@ export function ProjectView() {
           )}
 
           {plans.length === 0 && !importing && (
-            <div className="card p-6 text-center text-mut">Ainda não há plantas. Importa uma imagem ou um PDF.</div>
+            <div className="card p-6 text-center text-mut">Ainda não há plantas. Importe uma imagem ou um PDF.</div>
           )}
 
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -162,7 +162,7 @@ export function View3DPage() {
             walk={walk}
             view={view}
             onWalk={setWalk}
-            onBlocked={() => setToast(walk ? "Há uma parede no caminho: passa por uma porta." : "Toca no chão de uma divisão para entrar.")}
+            onBlocked={() => setToast(walk ? "Há uma parede no caminho: passa por uma porta." : "Toque no chão de uma divisão para entrar.")}
             onCanvas={(c) => (canvas.current = c)}
           />
           </div>
@@ -180,8 +180,8 @@ export function View3DPage() {
 
         <p className="glass pointer-events-none absolute bottom-[76px] left-1/2 hidden max-w-[80%] -translate-x-1/2 rounded-full px-3 py-1 text-center text-[12px] md:block">
           {walk
-            ? "Arrasta para olhar à volta · toca no chão para andar até lá"
-            : "Arrasta para rodar · dois dedos para aproximar ou deslocar · toca no chão de uma divisão para entrar"}
+            ? "Arraste para olhar à volta · toque no chão para andar até lá"
+            : "Arraste para rodar · dois dedos para aproximar ou deslocar · toque no chão de uma divisão para entrar"}
         </p>
 
         <div className="glass absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-[18px] px-1.5 py-1.5">

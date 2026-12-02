@@ -270,7 +270,7 @@ export function OrcamentosPage() {
           {editing && <QuoteEditor key={editing.id} initial={editing} works={works} onCancel={() => setEditing(null)} onSave={save} />}
 
           {quotes.length === 0 && !editing && (
-            <div className="card p-6 text-center text-mut">Ainda não há orçamentos. Junta 2 ou 3 para os comparar.</div>
+            <div className="card p-6 text-center text-mut">Ainda não há orçamentos. Junte 2 ou 3 para os comparar.</div>
           )}
 
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

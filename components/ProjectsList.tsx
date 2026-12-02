@@ -101,7 +101,7 @@ export function ProjectsList() {
               Importa a planta, calibra a escala e testa remodelações com as áreas e o orçamento em tempo real.
             </p>
             <Link href="/projetos/novo" className="btn btn-pri self-start px-6 text-[17px] lg:self-end" style={{ minHeight: 52, borderRadius: 16 }}>
-              <span className="text-[22px] leading-none">+</span> Novo projeto
+              <span className="text-[22px] leading-none">+</span> Novo projecto
             </Link>
           </div>
         </div>
@@ -126,7 +126,7 @@ export function ProjectsList() {
       {/* Projetos */}
       <section className="flex flex-col gap-4">
         <div className="flex items-baseline gap-3 px-1">
-          <h1 className="text-[24px] font-bold tracking-tight">Os teus imóveis</h1>
+          <h1 className="text-[24px] font-bold tracking-tight">Os seus imóveis</h1>
           {rows && rows.length > 0 && (
             <span className="text-[14px] text-mut">
               {rows.length} {rows.length === 1 ? "projeto" : "projetos"} · {rows.reduce((a, r) => a + r.variantes, 0)} versões
@@ -196,7 +196,7 @@ export function ProjectsList() {
               >
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-blue/15 text-[30px] leading-none text-blue">+</span>
                 <span className="font-semibold">Novo imóvel</span>
-                <span className="max-w-[220px] text-[13px] text-mut">Um projeto por imóvel. Importa a planta em imagem ou PDF.</span>
+                <span className="max-w-[220px] text-[13px] text-mut">Um projecto por imóvel. Importe a planta em imagem ou PDF.</span>
               </Link>
             </li>
           </ul>
