@@ -954,7 +954,7 @@ export function PlanEditor() {
                 aria-selected={v.id === variantId}
                 onClick={() => switchVariant(v.id)}
                 className={`flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold ${
-                  v.id === variantId ? "bg-paper text-ink shadow-[0_1px_3px_rgba(15,23,42,.18)]" : "text-[#334155] dark:text-mut"
+                  v.id === variantId ? "bg-paper text-ink shadow-[0_1px_3px_rgba(15,23,42,.18)]" : "text-mut"
                 }`}
               >
                 {v.is_original && v.locked && <Icon name="lock" size={12} />}
@@ -1058,7 +1058,7 @@ export function PlanEditor() {
               <span className="grid h-[34px] w-12 place-items-center rounded-[9px] bg-ink text-[13px] font-bold text-paper">2D</span>
               <Link
                 href={`/projetos/${id}/pisos/${planId}/3d${variantId ? `?v=${variantId}` : ""}`}
-                className="grid h-[34px] w-12 place-items-center rounded-[9px] text-[13px] font-bold text-[#334155] dark:text-mut"
+                className="grid h-[34px] w-12 place-items-center rounded-[9px] text-[13px] font-bold text-mut"
                 onClick={async (e) => {
                   e.preventDefault();
                   try {
@@ -1214,9 +1214,9 @@ export function PlanEditor() {
                         {(isSel || isJoin) && (
                           <polygon
                             points={pts}
-                            fill="#0a66ff"
+                            fill="#9BB37B"
                             fillOpacity={0.1}
-                            stroke="#0a66ff"
+                            stroke="#9BB37B"
                             strokeWidth={3}
                             vectorEffect="non-scaling-stroke"
                             strokeDasharray={isJoin ? "6 4" : undefined}
@@ -1373,7 +1373,7 @@ export function PlanEditor() {
           {/* Medidas em tempo real da divisão escolhida (ou a desenhar): mudam enquanto se arrastam as paredes */}
           {liveBox && (
             <div className="glass pointer-events-none absolute left-3 top-3 z-10 min-w-[250px] rounded-[20px] px-5 py-4 text-ink">
-              <p className="text-[15px] font-bold leading-tight text-[#334155] dark:text-mut">{liveBox.name}</p>
+              <p className="text-[15px] font-bold leading-tight text-mut">{liveBox.name}</p>
               <p className="mt-1.5 text-[46px] font-extrabold leading-none tracking-tight tabular-nums">
                 {fmtNumber(liveBox.area, 2)}
                 <span className="ml-1 text-[24px] font-bold text-mut">m²</span>
@@ -1932,7 +1932,7 @@ function FloorDefs({ px, py }: { px: number; py: number }) {
         <path d={`M0 ${D}H${W}M0 ${D * 2}H${W}`} stroke="#8E7A62" strokeWidth={line} />
       </pattern>
       <filter id="sel-glow" x="-5%" y="-5%" width="110%" height="110%">
-        <feDropShadow dx="0" dy="0" stdDeviation={Math.max(2, px / 20)} floodColor="#0a66ff" floodOpacity="0.55" />
+        <feDropShadow dx="0" dy="0" stdDeviation={Math.max(2, px / 20)} floodColor="#9BB37B" floodOpacity="0.55" />
       </filter>
     </defs>
   );

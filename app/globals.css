@@ -1,40 +1,26 @@
 @import "tailwindcss";
 
-/* Acabamento «Apple»: fundo com profundidade, painéis de vidro, botões com relevo, um azul de seleção e amarelo marcador para avisos. */
+/* Design da Proteína Lúdica (igual a proteinaludica.com/renovacao-da-casa):
+   fundo verde-escuro, destaque verde-musgo, avisos em ocre, letra Arial. Só tema escuro. */
 :root {
-  --bg: #f3f2ee;
-  --paper: #ffffff;
-  --ink: #17191c;
-  --mut: #686c72;
-  --rule: #dcdad3;
-  --blue: #1d5bd8;
-  --yel: #fff0a3;
-  --yel-s: #b38900;
-  --neg: #b3261e;
-  --pos: #1e7a34;
-  --glass: rgba(255, 255, 255, 0.74);
-  --glass-line: rgba(255, 255, 255, 0.8);
-  --canvas: #eef1f5;
-  --dot: #c9d2de;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15171a;
-    --paper: #1d2024;
-    --ink: #e8e9ea;
-    --mut: #9aa0a6;
-    --rule: #33373c;
-    --blue: #6ea0ff;
-    --yel: #4a3f0c;
-    --yel-s: #e8c33a;
-    --neg: #ff8a80;
-    --pos: #7fd08f;
-    --glass: rgba(32, 35, 40, 0.72);
-    --glass-line: rgba(255, 255, 255, 0.08);
-    --canvas: #1b1e22;
-    --dot: #2e333a;
-  }
+  color-scheme: dark;
+  --bg: #141A10;
+  --paper: #1B2315;
+  --paper-2: #161C11;
+  --ink: #E9EDE3;
+  --mut: #B9C2AD;
+  --rule: rgba(143, 170, 107, 0.24);
+  --blue: #9BB37B; /* destaque: verde-musgo do site (o nome mantém-se para não mexer em todos os componentes) */
+  --blue-2: #A9C287;
+  --on-blue: #141A10;
+  --yel: #3A3220;
+  --yel-s: #CEB27C;
+  --neg: #E8907F;
+  --pos: #A9C287;
+  --glass: rgba(27, 35, 21, 0.82);
+  --glass-line: rgba(143, 170, 107, 0.16);
+  --canvas: #E9EDE3; /* a planta fica numa folha clara, para as paredes escuras se verem */
+  --dot: #C9D1BE;
 }
 
 @theme inline {
@@ -48,7 +34,7 @@
   --color-yel-s: var(--yel-s);
   --color-neg: var(--neg);
   --color-pos: var(--pos);
-  --font-sans: ui-sans-serif, -apple-system, system-ui, Inter, "Segoe UI", Roboto, sans-serif;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
 }
 
 html {
@@ -56,7 +42,7 @@ html {
 }
 
 body {
-  background: radial-gradient(1400px 900px at 25% 10%, #f6f8fb 0%, #e9edf3 55%, #dfe5ed 100%) fixed;
+  background: radial-gradient(680px 340px at 50% -12%, rgba(143, 170, 107, 0.13), transparent 65%) no-repeat, var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -71,37 +57,26 @@ body {
   justify-content: center;
   gap: 6px;
   min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%);
+  padding: 8px 16px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
   color: var(--ink);
   font-weight: 600;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -2px 0 rgba(15, 23, 42, 0.04),
-    0 1px 1px rgba(15, 23, 42, 0.06),
-    0 6px 16px -6px rgba(15, 23, 42, 0.18);
-  transition: transform 0.08s ease, box-shadow 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
 }
 .btn-sm {
   min-height: 32px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: 14px;
   white-space: nowrap;
-  border-radius: 10px;
 }
 .btn:hover {
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -2px 0 rgba(15, 23, 42, 0.04),
-    0 1px 1px rgba(15, 23, 42, 0.08),
-    0 10px 22px -8px rgba(15, 23, 42, 0.26);
+  border-color: rgba(143, 170, 107, 0.35);
 }
 .btn:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
-  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.1);
+  transform: translateY(1px);
 }
 .btn:disabled {
   opacity: 0.45;
@@ -109,35 +84,25 @@ body {
 }
 .btn-pri,
 .btn.btn-pri {
-  background: linear-gradient(180deg, #5aa2ff 0%, #1e6ff5 55%, #0a55de 100%);
-  border-color: rgba(10, 85, 222, 0.6);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
-    0 8px 18px -4px rgba(10, 102, 255, 0.55);
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--on-blue);
 }
 .btn.btn-pri:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
-    0 12px 24px -6px rgba(10, 102, 255, 0.6);
+  background: var(--blue-2);
 }
 .btn-danger {
   color: var(--neg);
 }
-/* Vidro fosco: barras e painéis que flutuam por cima da planta */
+/* Painéis que flutuam por cima da planta */
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6);
-  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border: 1px solid var(--glass-line);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    0 12px 32px rgba(15, 23, 42, 0.12),
-    0 2px 6px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
-/* Ferramentas: ícone sobre o nome, a ativa em azul com brilho */
+/* Ferramentas: ícone sobre o nome, a activa em verde-musgo */
 .tool {
   display: flex;
   flex-direction: column;
@@ -149,9 +114,9 @@ body {
   border-radius: 16px;
   font-size: 11px;
   font-weight: 600;
-  color: #334155;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.85));
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.08);
+  color: var(--mut);
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  border: 1px solid var(--glass-line);
   cursor: pointer;
   flex: none;
 }
@@ -161,12 +126,9 @@ body {
 }
 .tool[aria-selected="true"],
 .tool[aria-pressed="true"] {
-  color: #fff;
-  background: linear-gradient(180deg, #5aa2ff 0%, #1e6ff5 55%, #0a55de 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
-    0 8px 18px -4px rgba(10, 102, 255, 0.55);
+  color: var(--on-blue);
+  background: var(--blue);
+  border-color: var(--blue);
 }
 /* Botões redondos da barra flutuante (anular, zoom, ecrã inteiro) */
 .pill-btn {
@@ -181,7 +143,7 @@ body {
   cursor: pointer;
 }
 .pill-btn:hover:not(:disabled) {
-  background: rgba(15, 23, 42, 0.06);
+  background: rgba(143, 170, 107, 0.12);
 }
 .pill-btn:disabled {
   opacity: 0.35;
@@ -192,20 +154,18 @@ body {
   background-color: var(--canvas);
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 22px 22px;
-  border-radius: 22px;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 12px 32px rgba(15, 23, 42, 0.1);
+  border: 1px solid var(--glass-line);
+  border-radius: 16px;
 }
 .field {
   width: 100%;
+  min-width: 0;
   min-height: 42px;
   padding: 8px 10px;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid var(--rule);
   border-radius: 10px;
-  background: var(--paper);
+  background: var(--paper-2);
   color: var(--ink);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
   font-size: 16px; /* evita o zoom automático no iPhone */
 }
 .label {
@@ -216,36 +176,13 @@ body {
   margin-bottom: 4px;
 }
 .card {
-  background: var(--paper);
-  border: 1px solid rgba(15, 23, 42, 0.07);
-  border-radius: 18px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px -10px rgba(15, 23, 42, 0.18);
-}
-.field {
-  min-width: 0;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+  border: 1px solid rgba(143, 170, 107, 0.16);
+  border-radius: 16px;
 }
 }
 
 :focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
-}
-
-@layer components {
-/* Modo escuro: o mesmo relevo, em tons de grafite */
-@media (prefers-color-scheme: dark) {
-  body {
-    background: radial-gradient(1400px 900px at 25% 10%, #22262c 0%, #17191d 60%, #121417 100%) fixed;
-  }
-  .btn,
-  .tool {
-    background: linear-gradient(180deg, #2d3138 0%, #23272d 100%);
-    border-color: rgba(255, 255, 255, 0.06);
-    color: var(--ink);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 16px -6px rgba(0, 0, 0, 0.6);
-  }
-  .canvas-card {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.4);
-  }
-}
 }
