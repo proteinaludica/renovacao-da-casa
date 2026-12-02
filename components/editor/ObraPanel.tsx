@@ -335,7 +335,7 @@ export function ObraPanel({
         >
           + {tab === "acab" ? "Acabamento" : "Trabalho à parte"}
         </button>
-        <p className="text-[11px] text-mut">Preços do projeto: valem para todas as versões.</p>
+        <p className="text-[11px] text-mut">Preços do projecto: valem para todas as versões.</p>
       </section>
     </div>
   );

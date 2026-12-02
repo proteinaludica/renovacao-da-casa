@@ -129,7 +129,7 @@ export function ProjectsList() {
           <h1 className="text-[24px] font-bold tracking-tight">Os seus imóveis</h1>
           {rows && rows.length > 0 && (
             <span className="text-[14px] text-mut">
-              {rows.length} {rows.length === 1 ? "projeto" : "projetos"} · {rows.reduce((a, r) => a + r.variantes, 0)} versões
+              {rows.length} {rows.length === 1 ? "projecto" : "projectos"} · {rows.reduce((a, r) => a + r.variantes, 0)} versões
             </span>
           )}
         </div>

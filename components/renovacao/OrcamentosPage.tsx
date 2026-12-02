@@ -213,7 +213,7 @@ export function OrcamentosPage() {
         <section className="card grid gap-3 p-4">
           <h2 className="text-lg font-semibold">Medições da planta</h2>
           {plans.length === 0 ? (
-            <p className="text-[14px] text-mut">Este projeto ainda não tem plantas: os orçamentos comparam-se só entre si.</p>
+            <p className="text-[14px] text-mut">Este projecto ainda não tem plantas: os orçamentos comparam-se só entre si.</p>
           ) : (
             <>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -247,7 +247,7 @@ export function OrcamentosPage() {
               <p className="text-[12px] text-mut">
                 Trabalhos e tipos de divisão do separador «Obra» de cada piso. Liga cada linha do orçamento a um destes trabalhos para comparar
                 quantidades.
-                {noHeight && " Sem pé direito não há área de paredes: põe-no no separador «Obra»."}
+                {noHeight && " Sem pé direito não há área de paredes: ponha-o no separador «Obra»."}
               </p>
             </>
           )}

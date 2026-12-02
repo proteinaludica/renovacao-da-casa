@@ -1006,7 +1006,7 @@ export function PlanEditor() {
       const sb = supabase();
       const o = variants.find((v) => v.is_original);
       if (!o) {
-        setAviso("Primeiro desenha as divisões da planta original.");
+        setAviso("Primeiro desenhe as divisões da planta original.");
         return;
       }
       // A original fica protegida quando passa a ter variantes.

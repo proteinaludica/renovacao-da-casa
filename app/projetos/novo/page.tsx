@@ -14,7 +14,7 @@ export default function NovoProjetoPage() {
         <h1 className="mb-4 text-xl font-bold">Novo projecto</h1>
         <div className="card p-4">
           <ProjectForm
-            submitLabel="Criar projeto"
+            submitLabel="Criar projecto"
             onCancel={() => router.push("/")}
             onSubmit={async (v) => {
               const { data, error } = await supabase().from("projects").insert(v).select("id").single();

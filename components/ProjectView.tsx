@@ -161,7 +161,7 @@ export function ProjectView() {
               </div>
               {confirmDelete === "projeto" ? (
                 <div className="grid w-full gap-2 rounded-md bg-yel p-3 text-[14px]">
-                  <p>Apagar o projeto, com todos os pisos e ficheiros? Não dá para desfazer.</p>
+                  <p>Apagar o projecto, com todos os pisos e ficheiros? Não dá para desfazer.</p>
                   <div className="flex gap-2">
                     <button className="btn btn-danger" onClick={deleteProject} disabled={busy}>
                       {busy ? "A apagar…" : "Sim, apagar"}
