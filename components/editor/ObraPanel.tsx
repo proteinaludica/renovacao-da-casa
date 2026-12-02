@@ -243,7 +243,7 @@ export function ObraPanel({
       <section className="flex min-w-0 flex-col gap-2">
         <h3 className="text-[13px] font-bold text-mut">Pé direito do piso</h3>
         <FloorHeight value={floorH} onChange={onFloorH} />
-        {floorH == null && <p className="text-[11px] text-mut">Ainda sem pé direito: escreve-o ou usa − / + (começa em 2,60 m).</p>}
+        {floorH == null && <p className="text-[11px] text-mut">Ainda sem pé direito: escreva-o ou use − / + (começa em 2,60 m).</p>}
       </section>
 
       {/* Divisões */}
@@ -291,7 +291,7 @@ export function ObraPanel({
         </ul>
         <p className="text-[11px] leading-snug text-mut">
           Paredes sem portas (2,10 m) nem janelas (1,20 m), pelas faces interiores; exteriores não entram.
-          {!editable && " Para um pé direito diferente numa divisão, abre uma variante."}
+          {!editable && " Para um pé direito diferente numa divisão, abra uma variante."}
         </p>
       </section>
 
@@ -335,7 +335,7 @@ export function ObraPanel({
         >
           + {tab === "acab" ? "Acabamento" : "Trabalho à parte"}
         </button>
-        <p className="text-[11px] text-mut">Preços do projeto: valem para todas as versões.</p>
+        <p className="text-[11px] text-mut">Preços do projecto: valem para todas as versões.</p>
       </section>
     </div>
   );

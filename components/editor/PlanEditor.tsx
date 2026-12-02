@@ -594,17 +594,17 @@ export function PlanEditor() {
       if (!res.ok) {
         setAviso(
           res.reason === "aberta"
-            ? "A divisão não está fechada no desenho: a procura escapou por uma abertura larga. Põe uma porta ou um vão nessa abertura (botão Portas) e toca outra vez, ou arrasta para desenhar a divisão à mão."
+            ? "A divisão não está fechada no desenho: a procura escapou por uma abertura larga. Ponha uma porta ou um vão nessa abertura (botão Portas) e toque outra vez, ou arraste para desenhar a divisão à mão."
             : res.reason === "pequena"
-              ? "Esse espaço tem menos de 1 m². Toca mais ao centro da divisão."
-              : "Tocaste numa linha do desenho. Toca no espaço em branco dentro da divisão.",
+              ? "Esse espaço tem menos de 1 m². Toque mais ao centro da divisão."
+              : "O toque caiu numa linha do desenho. Toque no espaço em branco dentro da divisão.",
         );
         return;
       }
       const pts = simplify(res.pts.map(([x, y]) => [snap(x / f / sx), snap(y / f / sy)] as Pt));
       const b = bbox(pts);
       if (pts.length < 4 || b.w < MIN_ROOM || b.h < MIN_ROOM) {
-        setAviso("Não consegui um contorno com cantos rectos. Arrasta para desenhar a divisão à mão.");
+        setAviso("Não foi possível um contorno com cantos rectos. Arraste para desenhar a divisão à mão.");
         return;
       }
       const room: Room = { id: newId("r"), name: `Divisão ${rooms.length + 1}`, type: "quarto", pts };
@@ -612,8 +612,8 @@ export function PlanEditor() {
       setSel({ kind: "room", id: room.id });
       setAviso(
         res.closedGap
-          ? "Divisão encontrada. Fechei sozinha uma abertura de porta: confirma as paredes e ajusta-as pelas pegas. Para voltar atrás, carrega em ↶."
-          : "Divisão encontrada. Ajusta as paredes pelas pegas, se for preciso. Para voltar atrás, carrega em ↶.",
+          ? "Divisão encontrada. Foi fechada uma abertura de porta: confirme as paredes e ajuste-as pelas pegas. Para voltar atrás, carregue em ↶."
+          : "Divisão encontrada. Ajuste as paredes pelas pegas, se for preciso. Para voltar atrás, carregue em ↶.",
       );
     } catch (e) {
       setAviso("Não foi possível procurar as paredes: " + (e instanceof Error ? e.message : String(e)));
@@ -626,11 +626,11 @@ export function PlanEditor() {
   async function detectAll() {
     if (detecting) return;
     if (!imgUrl) {
-      setAviso("Esta planta não tem imagem. Importa a planta para a app encontrar as divisões.");
+      setAviso("Esta planta não tem imagem. Importe a planta para a app encontrar as divisões.");
       return;
     }
     if (!scale) {
-      setAviso("Falta a medida real. Indica uma medida na planta (botão Escala) e tenta outra vez.");
+      setAviso("Falta a medida real. Indique uma medida na planta (botão Escala) e tente outra vez.");
       return;
     }
     setDetecting(true);
@@ -681,15 +681,15 @@ export function PlanEditor() {
       if (!novas.length) {
         setAviso(
           existing.length
-            ? "Não encontrei divisões novas. As que faltam podem ter aberturas largas: põe uma porta ou um vão (botão Portas) ou desenha-as à mão."
-            : "Não encontrei divisões fechadas nesta planta. Experimenta tocar dentro de uma divisão ou desenhá-la à mão.",
+            ? "Não foram encontradas divisões novas. As que faltam podem ter aberturas largas: ponha uma porta ou um vão (botão Portas) ou desenhe-as à mão."
+            : "Não foram encontradas divisões fechadas nesta planta. Experimente tocar dentro de uma divisão ou desenhá-la à mão.",
         );
         return;
       }
       setSel(null);
       setPropostas(novas);
       setAviso(
-        `Encontrei ${novas.length} ${novas.length === 1 ? "divisão possível" : "divisões possíveis"}. Vê cada uma na planta e escolhe Aceitar ou Rejeitar. As que faltarem, toca dentro delas ou desenha-as à mão.`,
+        `${novas.length === 1 ? "Foi encontrada 1 divisão possível" : `Foram encontradas ${novas.length} divisões possíveis`}. Veja cada uma na planta e escolha Aceitar ou Rejeitar. As que faltarem, toque dentro delas ou desenhe-as à mão.`,
       );
     } catch (e) {
       setAviso("Não foi possível procurar as divisões: " + (e instanceof Error ? e.message : String(e)));
@@ -707,12 +707,12 @@ export function PlanEditor() {
     commit({ ...dataRef.current, rooms: [...existing, ...novas] });
     const resto = todas ? [] : propostas.slice(1);
     setPropostas(resto);
-    if (!resto.length) setAviso("Propostas terminadas. Muda o nome e o tipo de cada divisão no painel.");
+    if (!resto.length) setAviso("Propostas terminadas. Mude o nome e o tipo de cada divisão no painel.");
   }
   function rejeitarProposta() {
     const resto = propostas.slice(1);
     setPropostas(resto);
-    if (!resto.length) setAviso("Propostas terminadas. Muda o nome e o tipo de cada divisão no painel.");
+    if (!resto.length) setAviso("Propostas terminadas. Mude o nome e o tipo de cada divisão no painel.");
   }
 
   function tapSelect(m: Pt) {
@@ -730,7 +730,7 @@ export function PlanEditor() {
   /* ---------- Calibração ---------- */
   function calibTap(p: { x: number; y: number }) {
     if (measures.length >= 2 && !pending) {
-      setAviso("Já tens 2 medidas. Apaga uma para fazer outra.");
+      setAviso("Já tem 2 medidas. Apague uma para fazer outra.");
       return;
     }
     if (!pending) {
@@ -745,7 +745,7 @@ export function PlanEditor() {
     setAviso(null);
     const parsed = measures.map((m) => ({ a: m.a, b: m.b, meters: parsePtNumber(m.input) ?? 0 }));
     if (parsed.some((m) => !(m.meters > 0))) {
-      setAviso("Escreve a medida real (em metros) de cada traço.");
+      setAviso("Escreva a medida real (em metros) de cada traço.");
       return;
     }
     const next = scaleFromMeasures(parsed);
@@ -866,14 +866,14 @@ export function PlanEditor() {
     commit({ ...data, rooms: [...rooms.map((q) => (q.id === r.id ? { ...q, pts: parts[0], declared_area: null } : q)), second] });
     setSel({ kind: "room", id: r.id });
     if (!linked) setLinked(true);
-    setAviso("Parede acrescentada. Arrasta a pega da parede nova para a pores no sítio: a divisão do outro lado acompanha.");
+    setAviso("Parede acrescentada. Arraste a pega da parede nova para a pôr no sítio: a divisão do outro lado acompanha.");
   }
   /** Copia a divisão para o lado (50 cm), para depois a arrastar. */
   function copyRoom(r: Room) {
     const copy: Room = { id: newId("r"), name: `${r.name} (cópia)`, type: r.type, pts: translatePts(r.pts, 0.5, 0.5), ceiling_h: r.ceiling_h };
     commit({ ...data, rooms: [...rooms, copy] });
     setSel({ kind: "room", id: copy.id });
-    setAviso("Divisão copiada. Segura o dedo dentro dela e arrasta para a pores no sítio.");
+    setAviso("Divisão copiada. Segure o dedo dentro dela e arraste para a pôr no sítio.");
   }
 
   /* ---------- Elementos ---------- */
@@ -1006,7 +1006,7 @@ export function PlanEditor() {
       const sb = supabase();
       const o = variants.find((v) => v.is_original);
       if (!o) {
-        setAviso("Primeiro desenha as divisões da planta original.");
+        setAviso("Primeiro desenhe as divisões da planta original.");
         return;
       }
       // A original fica protegida quando passa a ter variantes.
@@ -1074,7 +1074,7 @@ export function PlanEditor() {
       setSel(null);
       setAviso(
         v
-          ? "Original fixada. Usa «+ Nova variante» para testar alterações."
+          ? "Original fixada. Use «+ Nova variante» para testar alterações."
           : "Original desbloqueada. Atenção: as variantes comparam com ela.",
       );
     } catch (e) {
@@ -1592,7 +1592,7 @@ export function PlanEditor() {
               onClick={deleteSelected}
               disabled={!canDeleteSel}
               aria-label={selLabel ? `Apagar ${selLabel}` : "Apagar o que está selecionado"}
-              title={selLabel ? `Apagar ${selLabel}` : "Seleciona uma divisão, porta ou móvel para apagar"}
+              title={selLabel ? `Apagar ${selLabel}` : "Seleccione uma divisão, porta ou móvel para apagar"}
             >
               <Icon name="trash" size={20} />
             </button>
@@ -1885,18 +1885,18 @@ export function PlanEditor() {
 }
 
 function hint(mode: Mode, hasScale: boolean, locked: boolean, pending: boolean, joining: boolean): string {
-  if (mode === "obra") return "Escreve o pé direito e os preços por m². As contas fazem-se sozinhas.";
+  if (mode === "obra") return "Escreva o pé direito e os preços por m². As contas fazem-se sozinhas.";
   if (locked) return "Original fixada. Dois dedos para mover e aproximar.";
   if (mode === "calibrar")
-    return pending ? "Toca no outro extremo da medida." : "Toca nos 2 extremos de uma medida que conheças (ex.: largura da sala).";
+    return pending ? "Toque no outro extremo da medida." : "Toque nos 2 extremos de uma medida que conheça (ex.: largura da sala).";
   if (!hasScale) return "Começa por calibrar a escala.";
   if (mode === "divisoes")
     return joining
-      ? "Toca na divisão a juntar."
-      : "Toca dentro de uma divisão da planta e ela aparece sozinha. Arrasta para desenhar uma divisão à mão. Toca para selecionar. Arrasta as pegas verdes e vermelhas para ajustar paredes; segura o dedo dentro da divisão e arrasta para a mover inteira.";
-  if (mode === "elementos") return "Toca numa parede para pôr uma porta ou janela. Arrasta para mover.";
-  if (mode === "moveis") return "Escolhe o móvel e toca na planta. Arrasta para mover: encosta sozinho às paredes.";
-  return "Arrasta para mover a planta. Dois dedos para aproximar. Toca numa divisão para ver as medidas.";
+      ? "Toque na divisão a juntar."
+      : "Toque dentro de uma divisão da planta e ela aparece sozinha. Arraste para desenhar uma divisão à mão. Toque para seleccionar. Arraste as pegas verdes e vermelhas para ajustar paredes; segure o dedo dentro da divisão e arraste para a mover inteira.";
+  if (mode === "elementos") return "Toque numa parede para pôr uma porta ou janela. Arraste para mover.";
+  if (mode === "moveis") return "Escolha o móvel e toque na planta. Arraste para mover: encosta sozinho às paredes.";
+  return "Arraste para mover a planta. Dois dedos para aproximar. Toque numa divisão para ver as medidas.";
 }
 
 /* ---------- Painéis ---------- */
@@ -1920,9 +1920,9 @@ function CalibPanel({
     <div className="grid gap-3">
       <h2 className="font-semibold">Escala</h2>
       <ol className="list-decimal pl-5 text-[14px] text-mut">
-        <li>Aproxima a planta numa medida que conheças, por exemplo «8.62m» da sala.</li>
-        <li>Toca num extremo e depois no outro.</li>
-        <li>Escreve a medida real em metros e toca em «Guardar escala».</li>
+        <li>Aproxime a planta numa medida que conheça, por exemplo «8.62m» da sala.</li>
+        <li>Toque num extremo e depois no outro.</li>
+        <li>Escreva a medida real em metros e toque em «Guardar escala».</li>
       </ol>
       <p className="text-[13px] text-mut">Opcional: uma 2.ª medida na outra direção, se a planta estiver deformada.</p>
       {measures.length === 0 && !pending && <p className="rounded-md border border-rule px-3 py-2 text-[14px]">Ainda sem medidas.</p>}
@@ -1955,7 +1955,7 @@ function CalibPanel({
       <button className="btn btn-pri" onClick={onSave} disabled={measures.length === 0}>
         Guardar escala
       </button>
-      <p className="text-[13px] text-mut">Escala atual: {scaleTxt}</p>
+      <p className="text-[13px] text-mut">Escala actual: {scaleTxt}</p>
     </div>
   );
 }
@@ -2283,7 +2283,7 @@ function AreasTable({
   onToggleSum: (id: string) => void;
 }) {
   if (!rooms.length && !changes?.length)
-    return <p className="text-[14px] text-mut">Ainda sem divisões. Em «Divisões», arrasta sobre a planta para desenhar a primeira.</p>;
+    return <p className="text-[14px] text-mut">Ainda sem divisões. Em «Divisões», arraste sobre a planta para desenhar a primeira.</p>;
   const sum = rooms.filter((r) => sumSel.includes(r.id)).reduce((t, r) => t + polygonArea(r.pts), 0);
   const signed = (v: number) => (Math.abs(v) < 0.005 ? "0" : `${v > 0 ? "+" : "−"}${fmtNumber(Math.abs(v), 2)}`);
   // diferença a verde quando aumenta, a vermelho quando diminui

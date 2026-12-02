@@ -161,7 +161,7 @@ export function ProjectView() {
               </div>
               {confirmDelete === "projeto" ? (
                 <div className="grid w-full gap-2 rounded-md bg-yel p-3 text-[14px]">
-                  <p>Apagar o projeto, com todos os pisos e ficheiros? Não dá para desfazer.</p>
+                  <p>Apagar o projecto, com todos os pisos e ficheiros? Não dá para desfazer.</p>
                   <div className="flex gap-2">
                     <button className="btn btn-danger" onClick={deleteProject} disabled={busy}>
                       {busy ? "A apagar…" : "Sim, apagar"}
@@ -218,7 +218,7 @@ export function ProjectView() {
           )}
 
           {plans.length === 0 && !importing && (
-            <div className="card p-6 text-center text-mut">Ainda não há plantas. Importa uma imagem ou um PDF.</div>
+            <div className="card p-6 text-center text-mut">Ainda não há plantas. Importe uma imagem ou um PDF.</div>
           )}
 
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

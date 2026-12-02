@@ -50,7 +50,7 @@ export function ImportPlan({
     if (!f) return;
     const k = fileKind(f.name, f.type);
     if (!k) {
-      setErro("Formato não suportado. Usa PNG, JPG ou PDF.");
+      setErro("Formato não suportado. Use PNG, JPG ou PDF.");
       return;
     }
     if (f.size > MAX_BYTES) {
