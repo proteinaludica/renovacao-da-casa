@@ -105,14 +105,14 @@ export function otsu(lum: Uint8Array): number {
   return thr;
 }
 
-function wallMask(g: GrayGrid): Uint8Array {
+export function wallMask(g: GrayGrid): Uint8Array {
   const t = Math.min(230, Math.max(90, otsu(g.lum)));
   const m = new Uint8Array(g.w * g.h);
   for (let i = 0; i < m.length; i++) m[i] = g.lum[i] <= t ? 1 : 0;
   return m;
 }
 
-function drawSegment(m: Uint8Array, w: number, h: number, [a, b]: Segment) {
+export function drawSegment(m: Uint8Array, w: number, h: number, [a, b]: Segment) {
   const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])));
   for (let i = 0; i <= n; i++) {
     const x = Math.round(a[0] + ((b[0] - a[0]) * i) / n);
