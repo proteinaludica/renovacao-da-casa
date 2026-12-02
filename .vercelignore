@@ -1,0 +1,6 @@
+# Ficheiros que não são publicados pelo projecto Vercel «homearch-plantas».
+node_modules/
+.next/
+.env*
+*.test.*
+ORIGEM.md
