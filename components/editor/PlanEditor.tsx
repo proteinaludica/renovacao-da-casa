@@ -66,6 +66,7 @@ import { useAutosave } from "./useAutosave";
 import { ObraPanel } from "./ObraPanel";
 import { detectRoom, type Segment } from "@/lib/detectRoom";
 import { loadPlanGray, type PlanGray } from "@/lib/planGray";
+import { detectAllRooms } from "@/lib/detectAllRooms";
 import { DEFAULT_WORKS, withApartDefaults, type Work } from "@/lib/geometry/obra";
 
 type Mode = "ver" | "calibrar" | "divisoes" | "elementos" | "moveis" | "obra";
@@ -614,6 +615,82 @@ export function PlanEditor() {
       );
     } catch (e) {
       setAviso("Não foi possível procurar as paredes: " + (e instanceof Error ? e.message : String(e)));
+    } finally {
+      setDetecting(false);
+    }
+  }
+
+  /* ---------- Encontrar todas as divisões de uma vez ---------- */
+  async function detectAll() {
+    if (detecting) return;
+    if (!imgUrl) {
+      setAviso("Esta planta não tem imagem. Importa a planta para a app encontrar as divisões.");
+      return;
+    }
+    if (!scale) {
+      setAviso("Falta a medida real. Indica uma medida na planta (botão Escala) e tenta outra vez.");
+      return;
+    }
+    setDetecting(true);
+    setAviso("A procurar todas as divisões…");
+    try {
+      if (grayRef.current?.url !== imgUrl) grayRef.current = { url: imgUrl, gray: await loadPlanGray(imgUrl, plan?.image_w) };
+      const { grid, f } = grayRef.current.gray;
+      const gx = (m: number) => m * sx * f;
+      const gy = (m: number) => m * sy * f;
+      const barriers: Segment[] = [];
+      for (const r of data.rooms)
+        r.pts.forEach((a, i) => {
+          const b = r.pts[(i + 1) % r.pts.length];
+          barriers.push([
+            [gx(a[0]), gy(a[1])],
+            [gx(b[0]), gy(b[1])],
+          ]);
+        });
+      for (const el of data.els) {
+        if (!isOpening(el)) continue;
+        const half = el.w / 2;
+        barriers.push(
+          el.ori === "h"
+            ? [
+                [gx(el.x - half), gy(el.y)],
+                [gx(el.x + half), gy(el.y)],
+              ]
+            : [
+                [gx(el.x), gy(el.y - half)],
+                [gx(el.x), gy(el.y + half)],
+              ],
+        );
+      }
+      const found = detectAllRooms(grid, { pxPerM: Math.min(sx, sy) * f, barriers });
+      const existing = dataRef.current.rooms;
+      const novas: Room[] = [];
+      let n = existing.length;
+      for (const r of found) {
+        const pts = simplify(r.pts.map(([x, y]) => [snap(x / f / sx), snap(y / f / sy)] as Pt));
+        const b = bbox(pts);
+        if (pts.length < 4 || b.w < MIN_ROOM || b.h < MIN_ROOM) continue;
+        // as divisões já desenhadas voltam a aparecer como zonas fechadas: não se repetem
+        const c = labelPoint(pts);
+        if (existing.some((q) => pointInPolygon(c, q.pts))) continue;
+        n += 1;
+        novas.push({ id: newId("r"), name: `Divisão ${n}`, type: "quarto", pts });
+      }
+      if (!novas.length) {
+        setAviso(
+          existing.length
+            ? "Não encontrei divisões novas. As que faltam podem ter aberturas largas: põe uma porta ou um vão (botão Portas) ou desenha-as à mão."
+            : "Não encontrei divisões fechadas nesta planta. Experimenta tocar dentro de uma divisão ou desenhá-la à mão.",
+        );
+        return;
+      }
+      commit({ ...dataRef.current, rooms: [...existing, ...novas] });
+      setSel(null);
+      setAviso(
+        `Encontrei ${novas.length} ${novas.length === 1 ? "divisão" : "divisões"}. Confirma cada uma: muda o nome e o tipo, e ajusta as paredes pelas pegas. Para tirar todas de uma vez, carrega em ↶.`,
+      );
+    } catch (e) {
+      setAviso("Não foi possível procurar as divisões: " + (e instanceof Error ? e.message : String(e)));
     } finally {
       setDetecting(false);
     }
@@ -1645,6 +1722,11 @@ export function PlanEditor() {
                 <input type="checkbox" checked={detectOn} onChange={(e) => setDetectOn(e.target.checked)} className="h-5 w-5" />
                 Encontrar a divisão com um toque
               </label>
+            )}
+            {mode === "divisoes" && editable && (
+              <button type="button" className="btn btn-sm mb-3 w-full" onClick={() => void detectAll()} disabled={detecting}>
+                {detecting ? "A procurar…" : "Encontrar todas as divisões"}
+              </button>
             )}
 
             {mode === "obra" && (
