@@ -186,3 +186,45 @@ body {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
+
+/* Cabeçalho e rodapé do site (iguais a proteinaludica.com) */
+.site-contentor { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(20, 26, 16, 0.92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(143, 170, 107, 0.14);
+}
+.site-barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.site-marca { display: inline-flex; align-items: center; font-weight: 600; font-size: 1.1875rem; color: var(--ink); text-decoration: none; }
+.site-marca span { color: var(--blue); margin-left: 0.25em; }
+.site-marca-logo { width: 2.75rem; height: 2.75rem; border-radius: 22%; margin-right: 0.55em; flex-shrink: 0; }
+.site-header nav ul { display: flex; gap: 24px; list-style: none; align-items: center; margin: 0; padding: 0; }
+.site-header nav a { color: var(--mut); text-decoration: none; font-size: 1.0034rem; transition: color 0.15s ease; }
+.site-header nav a:hover { color: var(--ink); }
+.site-cta { background: var(--blue); color: var(--on-blue) !important; padding: 8px 16px; border-radius: 999px; font-weight: 600; transition: background 0.15s ease; }
+.site-cta:hover { background: var(--blue-2); }
+.site-chip {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px;
+  border: 1px solid rgba(143, 170, 107, 0.35); border-radius: 999px;
+  background: transparent; color: var(--ink); font-weight: 600; font-size: 0.95rem;
+}
+.site-chip:disabled { opacity: 0.55; cursor: default; }
+.site-movel-direita { display: none; align-items: center; gap: 6px; }
+.site-menu-btn { display: flex; flex-direction: column; gap: 4px; justify-content: center; background: none; border: 0; padding: 12px 8px; cursor: pointer; min-height: 44px; }
+.site-menu-btn span { width: 17px; height: 1.5px; background: var(--ink); display: block; border-radius: 2px; transition: transform 0.2s ease; }
+.site-menu-btn[aria-expanded="true"] span:first-child { transform: translateY(5.5px) rotate(45deg); }
+.site-menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
+#site-menu-movel { display: flex; flex-direction: column; padding: 8px 20px 18px; border-top: 1px solid rgba(143, 170, 107, 0.14); }
+#site-menu-movel[hidden] { display: none; }
+#site-menu-movel a { padding: 12px 0; border-bottom: 1px solid rgba(143, 170, 107, 0.14); }
+#site-menu-movel .site-cta { margin-top: 14px; text-align: center; border-bottom: 0; padding: 13px 16px; font-size: 1.1281rem; }
+@media (max-width: 860px) {
+  .site-nav-desktop { display: none; }
+  .site-movel-direita { display: flex; }
+}
+.site-footer { border-top: 1px solid rgba(143, 170, 107, 0.14); padding: 32px 0 40px; color: var(--mut); font-size: 1rem; text-align: center; margin-top: auto; }
+.site-aviso { max-width: 70ch; margin: 0 auto 10px; }
+.site-legal { color: #A7AE99; }
+.site-legal a { color: var(--mut); text-decoration: none; }
+.site-legal a:hover { color: var(--ink); }
