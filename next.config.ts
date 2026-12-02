@@ -1,9 +1,18 @@
 import type { NextConfig } from "next";
 
+// A app é servida em proteinaludica.com/renovacao-da-casa/app (reencaminhada pelo site principal).
+const basePath = "/renovacao-da-casa/app";
+
 const nextConfig: NextConfig = {
-  // A app deixou de ter login: links antigos para /entrar vão para o início.
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   async redirects() {
-    return [{ source: "/entrar", destination: "/", permanent: false }];
+    return [
+      // A raiz de plantas.proteinaludica.com leva à app.
+      { source: "/", destination: basePath, permanent: false, basePath: false },
+      // A app deixou de ter login: links antigos para /entrar vão para o início.
+      { source: "/entrar", destination: "/", permanent: false },
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,
