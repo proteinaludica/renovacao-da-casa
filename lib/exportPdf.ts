@@ -91,7 +91,7 @@ async function loadFonts(): Promise<Fonts> {
   if (fontCache) return fontCache;
   try {
     const get = async (f: string) => {
-      const r = await fetch(`/fonts/${f}`);
+      const r = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fonts/${f}`);
       if (!r.ok) throw new Error(f);
       const buf = new Uint8Array(await r.arrayBuffer());
       let s = "";

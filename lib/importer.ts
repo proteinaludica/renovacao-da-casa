@@ -10,7 +10,7 @@ let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
 async function pdfjs() {
   if (!pdfjsPromise) {
     pdfjsPromise = import("pdfjs-dist").then((m) => {
-      m.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+      m.GlobalWorkerOptions.workerSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/pdf.worker.min.mjs`;
       return m;
     });
   }
