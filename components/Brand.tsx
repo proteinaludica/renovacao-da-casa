@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-/** Cores do logótipo: azul-planta (como as plantas de arquiteto antigas). */
-export const BRAND = { tile: "#E3ECFB", ink: "#1D5FD6", deep: "#0B2E6F" };
+/** Cores do logótipo: verde-musgo da Proteína Lúdica. */
+export const BRAND = { tile: "#9BB37B", ink: "#141A10", deep: "#141A10" };
 
 /** O «H de paredes»: duas paredes, uma parede a meio com a abertura e o arco de uma porta. */
 export function LogoMark({ size = 40, shadow = false, className = "" }: { size?: number; shadow?: boolean; className?: string }) {
@@ -13,7 +13,7 @@ export function LogoMark({ size = 40, shadow = false, className = "" }: { size?:
       viewBox="0 0 128 128"
       aria-hidden="true"
       className={className}
-      style={shadow ? { filter: "drop-shadow(0 12px 22px rgba(29,95,214,.25))" } : undefined}
+      style={shadow ? { filter: "drop-shadow(0 12px 22px rgba(0,0,0,.35))" } : undefined}
     >
       <rect width="128" height="128" rx="30" fill={BRAND.tile} />
       <path d="M36 28v72M92 28v72M36 64h20M76 64h16" fill="none" stroke={BRAND.ink} strokeWidth={thick} strokeLinecap="round" />

@@ -215,26 +215,26 @@ export function ObraPanel({
     <div className="flex min-w-0 flex-col gap-5">
       {/* Resumo da versão */}
       <div
-        className="rounded-[20px] p-4 text-white"
+        className="rounded-[20px] p-4 text-ink"
         style={{
-          background: "radial-gradient(120% 140% at 0% 0%, #334155 0%, #0f172a 62%)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,.12), 0 14px 30px -10px rgba(15,23,42,.55)",
+          background: "radial-gradient(120% 140% at 0% 0%, #2C3824 0%, #161C11 62%)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,.12), 0 14px 30px -10px rgba(0,0,0,.5)",
         }}
       >
-        <p className="text-[11px] font-bold uppercase tracking-[.08em] text-[#94a3b8]">Orçamento desta versão</p>
+        <p className="text-[11px] font-bold uppercase tracking-[.08em] text-mut">Orçamento desta versão</p>
         <p className="mt-1 text-[32px] font-extrabold leading-none tracking-tight tabular-nums">{eur(b.total)}</p>
-        <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-[#cbd5e1]">
+        <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-ink/80">
           <div>
             <p>Chão</p>
-            <p className="text-[15px] font-bold text-white tabular-nums">{fmtNumber(totFloor, 1)} m²</p>
+            <p className="text-[15px] font-bold text-ink tabular-nums">{fmtNumber(totFloor, 1)} m²</p>
           </div>
           <div>
             <p>Paredes</p>
-            <p className="text-[15px] font-bold text-white tabular-nums">{wallsTotal == null ? "—" : `${fmtNumber(wallsTotal, 1)} m²`}</p>
+            <p className="text-[15px] font-bold text-ink tabular-nums">{wallsTotal == null ? "—" : `${fmtNumber(wallsTotal, 1)} m²`}</p>
           </div>
           <div>
             <p>À parte</p>
-            <p className="text-[15px] font-bold text-white tabular-nums">{eur(b.apart)}</p>
+            <p className="text-[15px] font-bold text-ink tabular-nums">{eur(b.apart)}</p>
           </div>
         </div>
       </div>

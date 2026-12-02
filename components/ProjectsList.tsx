@@ -108,8 +108,8 @@ export function ProjectsList() {
 
         <ul className="relative mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {FEATURES.map((f) => (
-            <li key={f.t} className="flex items-center gap-3 rounded-[18px] border border-white/70 bg-white/60 p-3 shadow-[0_1px_2px_rgba(15,23,42,.05)]">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-[#E3ECFB] text-[#1D5FD6]">
+            <li key={f.t} className="flex items-center gap-3 rounded-[18px] border border-rule bg-paper/60 p-3 shadow-[0_1px_2px_rgba(15,23,42,.05)]">
+              <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-blue/15 text-blue">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   {f.d}
                 </svg>
@@ -138,7 +138,7 @@ export function ProjectsList() {
         {!rows && !erro && (
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1].map((i) => (
-              <li key={i} className="h-[300px] animate-pulse rounded-[24px] bg-white/50" />
+              <li key={i} className="h-[300px] animate-pulse rounded-[24px] bg-paper/50" />
             ))}
           </ul>
         )}
@@ -149,7 +149,7 @@ export function ProjectsList() {
               <li key={p.id} className={i === 0 ? "sm:col-span-2" : ""}>
                 <Link
                   href={`/projetos/${p.id}`}
-                  className={`group flex h-full overflow-hidden ${i === 0 ? "flex-col md:flex-row" : "flex-col"} rounded-[24px] border border-white/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,.06),0_18px_40px_-20px_rgba(15,23,42,.3)] transition hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,.06),0_24px_48px_-20px_rgba(15,23,42,.38)] active:scale-[.99]`}
+                  className={`group flex h-full overflow-hidden ${i === 0 ? "flex-col md:flex-row" : "flex-col"} rounded-[24px] border border-rule bg-paper shadow-[0_1px_2px_rgba(15,23,42,.06),0_18px_40px_-20px_rgba(15,23,42,.3)] transition hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,.06),0_24px_48px_-20px_rgba(15,23,42,.38)] active:scale-[.99]`}
                 >
                   <div className={`relative flex aspect-[4/3] items-center justify-center bg-[#F7F8FA] p-4 ${i === 0 ? "md:w-[62%] md:flex-none" : ""}`}>
                     {p.thumb ? (
@@ -167,15 +167,15 @@ export function ProjectsList() {
                   </div>
                   <div className={`flex flex-1 flex-col gap-2 p-4 ${i === 0 ? "md:justify-between md:p-5" : ""}`}>
                     <div>
-                      {i === 0 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1D5FD6]">Último aberto</p>}
+                      {i === 0 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue">Último aberto</p>}
                       <p className={`font-bold tracking-tight ${i === 0 ? "text-[20px] leading-tight md:line-clamp-2" : "truncate text-[17px]"}`}>{p.name}</p>
                       {p.address && <p className={`text-[13px] text-mut ${i === 0 ? "mt-1 md:line-clamp-2" : "truncate"}`}>{p.address}</p>}
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                      <span className="rounded-full bg-[#E3ECFB] px-2.5 py-1 font-semibold text-[#1D5FD6]">
+                      <span className="rounded-full bg-blue/15 px-2.5 py-1 font-semibold text-blue">
                         {p.pisos} {p.pisos === 1 ? "piso" : "pisos"}
                       </span>
-                      <span className="rounded-full bg-[#EEF0F3] px-2.5 py-1 font-semibold text-ink/70">
+                      <span className="rounded-full bg-ink/10 px-2.5 py-1 font-semibold text-ink/70">
                         {p.variantes} {p.variantes === 1 ? "versão" : "versões"}
                       </span>
                       {quando(p.updated_at) && <span className="ml-auto text-mut">Alterado {quando(p.updated_at)}</span>}
@@ -192,9 +192,9 @@ export function ProjectsList() {
             <li>
               <Link
                 href="/projetos/novo"
-                className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 rounded-[24px] border-2 border-dashed border-[#1D5FD6]/25 bg-white/40 p-6 text-center transition hover:border-[#1D5FD6]/50 hover:bg-white/70"
+                className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 rounded-[24px] border-2 border-dashed border-blue/25 bg-paper/40 p-6 text-center transition hover:border-blue/50 hover:bg-paper/70"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-[#E3ECFB] text-[30px] leading-none text-[#1D5FD6]">+</span>
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-blue/15 text-[30px] leading-none text-blue">+</span>
                 <span className="font-semibold">Novo imóvel</span>
                 <span className="max-w-[220px] text-[13px] text-mut">Um projeto por imóvel. Importa a planta em imagem ou PDF.</span>
               </Link>
