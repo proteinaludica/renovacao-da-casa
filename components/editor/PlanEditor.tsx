@@ -132,6 +132,8 @@ export function PlanEditor() {
   const [draft, setDraft] = useState<Pt[] | null>(null);
   const [detectOn, setDetectOn] = useState(true);
   const [detecting, setDetecting] = useState(false);
+  // divisões propostas por «Encontrar todas as divisões», à espera de confirmação uma a uma
+  const [propostas, setPropostas] = useState<Room[]>([]);
   const grayRef = useRef<{ url: string; gray: PlanGray } | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [max, setMax] = useState(false);
@@ -684,16 +686,33 @@ export function PlanEditor() {
         );
         return;
       }
-      commit({ ...dataRef.current, rooms: [...existing, ...novas] });
       setSel(null);
+      setPropostas(novas);
       setAviso(
-        `Encontrei ${novas.length} ${novas.length === 1 ? "divisão" : "divisões"}. Confirma cada uma: muda o nome e o tipo, e ajusta as paredes pelas pegas. Para tirar todas de uma vez, carrega em ↶.`,
+        `Encontrei ${novas.length} ${novas.length === 1 ? "divisão possível" : "divisões possíveis"}. Vê cada uma na planta e escolhe Aceitar ou Rejeitar. As que faltarem, toca dentro delas ou desenha-as à mão.`,
       );
     } catch (e) {
       setAviso("Não foi possível procurar as divisões: " + (e instanceof Error ? e.message : String(e)));
     } finally {
       setDetecting(false);
     }
+  }
+
+  /** Aceita a primeira proposta (ou todas) e passa à seguinte. */
+  function aceitarProposta(todas = false) {
+    const lote = todas ? propostas : propostas.slice(0, 1);
+    if (!lote.length) return;
+    const existing = dataRef.current.rooms;
+    const novas = lote.map((r, i) => ({ ...r, name: `Divisão ${existing.length + i + 1}` }));
+    commit({ ...dataRef.current, rooms: [...existing, ...novas] });
+    const resto = todas ? [] : propostas.slice(1);
+    setPropostas(resto);
+    if (!resto.length) setAviso("Propostas terminadas. Muda o nome e o tipo de cada divisão no painel.");
+  }
+  function rejeitarProposta() {
+    const resto = propostas.slice(1);
+    setPropostas(resto);
+    if (!resto.length) setAviso("Propostas terminadas. Muda o nome e o tipo de cada divisão no painel.");
   }
 
   function tapSelect(m: Pt) {
@@ -1335,6 +1354,18 @@ export function PlanEditor() {
                     ))}
                   </g>
                 )}
+                {/* Proposta à espera de confirmação */}
+                {scale && propostas[0] && (
+                  <polygon
+                    points={propostas[0].pts.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ")}
+                    fill="#9BB37B"
+                    fillOpacity={0.45}
+                    stroke="#4f6b33"
+                    strokeWidth={3}
+                    strokeDasharray="8 5"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                )}
                 {/* Divisões */}
                 {scale &&
                   rooms.map((r) => {
@@ -1724,9 +1755,31 @@ export function PlanEditor() {
               </label>
             )}
             {mode === "divisoes" && editable && (
-              <button type="button" className="btn btn-sm mb-3 w-full" onClick={() => void detectAll()} disabled={detecting}>
-                {detecting ? "A procurar…" : "Encontrar todas as divisões"}
-              </button>
+              propostas.length ? (
+                <div className="card mb-3 flex flex-col gap-2 p-3">
+                  <p className="text-[14px] font-semibold">
+                    Divisão possível · {fmtNumber(polygonArea(propostas[0].pts), 2)} m² · faltam {propostas.length}
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" className="btn btn-sm btn-pri" onClick={() => aceitarProposta()}>
+                      Aceitar
+                    </button>
+                    <button type="button" className="btn btn-sm" onClick={rejeitarProposta}>
+                      Rejeitar
+                    </button>
+                    <button type="button" className="btn btn-sm" onClick={() => aceitarProposta(true)}>
+                      Aceitar todas
+                    </button>
+                    <button type="button" className="btn btn-sm" onClick={() => setPropostas([])}>
+                      Parar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button type="button" className="btn btn-sm mb-3 w-full" onClick={() => void detectAll()} disabled={detecting}>
+                  {detecting ? "A procurar…" : "Encontrar todas as divisões"}
+                </button>
+              )
             )}
 
             {mode === "obra" && (

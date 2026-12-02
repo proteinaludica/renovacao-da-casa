@@ -94,6 +94,16 @@ describe("detectAllRooms", () => {
     expect(rooms).toHaveLength(2);
   });
 
+  it("ignora zonas fechadas fora da casa (canteiro, estacionamento)", () => {
+    const g = grid(1000, 500);
+    wallBox(g, 50, 50, 650, 450, 8); // casa de 12 × 8 m
+    rect(g, 346, 50, 354, 450); // duas divisões
+    wallBox(g, 750, 150, 950, 350, 8); // canteiro murado de 4 × 4 m, fora da casa
+    const rooms = detectAllRooms(g, { pxPerM: PX });
+    expect(rooms).toHaveLength(2);
+    for (const r of rooms) expect(Math.max(...r.pts.map((p) => p[0]))).toBeLessThan(700);
+  });
+
   it("não devolve nada numa folha em branco", () => {
     expect(detectAllRooms(grid(300, 200), { pxPerM: PX })).toHaveLength(0);
   });
