@@ -41,6 +41,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Rede de segurança: nada pode alargar a página para além do ecrã (o Safari reduzia tudo). */
+body {
+  overflow-x: clip;
+}
+
 body {
   background: radial-gradient(680px 340px at 50% -12%, rgba(143, 170, 107, 0.13), transparent 65%) no-repeat, var(--bg);
   color: var(--ink);

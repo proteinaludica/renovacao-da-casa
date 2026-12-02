@@ -115,7 +115,7 @@ export function ProjectsList() {
                 </svg>
               </span>
               <span className="min-w-0 leading-tight">
-                <span className="block font-semibold">{f.t}</span>
+                <span className="block truncate font-semibold">{f.t}</span>
                 <span className="block truncate text-[13px] text-mut">{f.s}</span>
               </span>
             </li>
@@ -136,7 +136,7 @@ export function ProjectsList() {
 
         {erro && <p className="rounded-xl bg-yel px-4 py-3">Erro ao carregar: {erro}. Se persistir, a base de dados pode estar em pausa.</p>}
         {!rows && !erro && (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1].map((i) => (
               <li key={i} className="h-[300px] animate-pulse rounded-[24px] bg-paper/50" />
             ))}
@@ -144,17 +144,17 @@ export function ProjectsList() {
         )}
 
         {rows && (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {rows.map((p, i) => (
-              <li key={p.id} className={i === 0 ? "sm:col-span-2" : ""}>
+              <li key={p.id} className={`min-w-0 ${i === 0 ? "sm:col-span-2" : ""}`}>
                 <Link
                   href={`/projetos/${p.id}`}
-                  className={`group flex h-full overflow-hidden ${i === 0 ? "flex-col md:flex-row" : "flex-col"} rounded-[24px] border border-rule bg-paper shadow-[0_1px_2px_rgba(15,23,42,.06),0_18px_40px_-20px_rgba(15,23,42,.3)] transition hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,.06),0_24px_48px_-20px_rgba(15,23,42,.38)] active:scale-[.99]`}
+                  className={`group flex h-full min-w-0 overflow-hidden ${i === 0 ? "flex-col md:flex-row" : "flex-col"} rounded-[24px] border border-rule bg-paper shadow-[0_1px_2px_rgba(15,23,42,.06),0_18px_40px_-20px_rgba(15,23,42,.3)] transition hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,.06),0_24px_48px_-20px_rgba(15,23,42,.38)] active:scale-[.99]`}
                 >
-                  <div className={`relative flex aspect-[4/3] items-center justify-center bg-[#F7F8FA] p-4 ${i === 0 ? "md:w-[62%] md:flex-none" : ""}`}>
+                  <div className={`relative flex aspect-[4/3] w-full min-w-0 items-center justify-center overflow-hidden bg-[#F7F8FA] p-4 ${i === 0 ? "md:w-[62%] md:flex-none" : ""}`}>
                     {p.thumb ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.thumb} alt={`Planta de ${p.name}`} className="h-full w-full rounded-[10px] object-contain mix-blend-multiply" />
+                      <img src={p.thumb} alt={`Planta de ${p.name}`} className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-[10px] object-contain mix-blend-multiply" />
                     ) : (
                       <span className="flex flex-col items-center gap-2 text-[13px] text-mut">
                         <LogoMark size={44} />
