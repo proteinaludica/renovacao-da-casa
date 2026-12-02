@@ -221,16 +221,16 @@ export function ProjectView() {
             <div className="card p-6 text-center text-mut">Ainda não há plantas. Importa uma imagem ou um PDF.</div>
           )}
 
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {plans.map((pl) => {
               const low = pl.image_w && pl.image_h ? isLowRes(pl.image_w, pl.image_h) : false;
               return (
-                <li key={pl.id} className="card overflow-hidden">
+                <li key={pl.id} className="card min-w-0 overflow-hidden">
                   <Link href={`/projetos/${project.id}/pisos/${pl.id}`} className="block">
-                    <div className="flex aspect-[4/3] items-center justify-center border-b border-rule bg-white">
+                    <div className="relative flex aspect-[4/3] w-full min-w-0 items-center justify-center overflow-hidden border-b border-rule bg-white">
                       {thumbs[pl.id] ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={thumbs[pl.id]} alt={`Planta ${pl.floor_name}`} className="h-full w-full object-contain" />
+                        <img src={thumbs[pl.id]} alt={`Planta ${pl.floor_name}`} className="absolute inset-0 h-full w-full object-contain" />
                       ) : (
                         <span className="text-[13px] text-mut">Sem imagem</span>
                       )}
