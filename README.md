@@ -10,3 +10,5 @@ Stack: Next.js na Vercel, Supabase (Auth, Postgres com RLS, Storage) e GitHub.
 
 ## Estado
 Fase 0 (decisões, repositório, Supabase) concluída a 30 nov 2026. Próximo passo: Fase 1, Projetos e importação.
+
+Origem: código copiado de proteinaludica/com (pasta plantas/) em 2 de Dezembro de 2026.
