@@ -39,6 +39,7 @@ const MIN_AREA_M2 = 1;
 const MAX_AREA_M2 = 250;
 const MAX_FRACTION = 0.5;
 const STEP_M = 0.12; // degraus do contorno mais curtos do que isto desaparecem
+const IN_HOUSE = 0.9; // fracção da divisão que tem de ficar dentro do contorno exterior da casa
 
 export function detectAllRooms(g: GrayGrid, opts: DetectAllOptions): FoundRoom[] {
   const { w, h } = g;
@@ -52,15 +53,18 @@ export function detectAllRooms(g: GrayGrid, opts: DetectAllOptions): FoundRoom[]
   const thick = dilate(erode(raw, w, h, rt), w, h, rt);
   for (const s of opts.barriers ?? []) drawSegment(thick, w, h, s);
 
-  const a = roomsFrom(thick, w, h, px);
-  const b = roomsFrom(raw, w, h, px);
+  // contorno exterior da casa, medido nas paredes grossas: o que fica fora (jardim, estacionamento) não conta
+  const core = dilate(erode(raw, w, h, rt), w, h, rt);
+  const house = houseFootprint(core, w, h, Math.max(1, Math.round(DOOR_M * px)));
+  const a = roomsFrom(thick, w, h, px, house);
+  const b = roomsFrom(raw, w, h, px, house);
   // Fica a versão das paredes grossas (não corta divisões por cotas nem móveis), a menos que cubra
   // muito menos área do que a outra: é o caso das plantas com paredes feitas só de linhas finas.
   const total = (rs: FoundRoom[]) => rs.reduce((s, r) => s + r.areaM2, 0);
   return total(a) >= 0.6 * total(b) ? a : b;
 }
 
-function roomsFrom(walls: Uint8Array, w: number, h: number, px: number): FoundRoom[] {
+function roomsFrom(walls: Uint8Array, w: number, h: number, px: number, house: Uint8Array): FoundRoom[] {
   const r0 = Math.max(1, Math.round(NOISE_M * px));
   const rc = Math.max(1, Math.round(DOOR_M * px));
   const closed = erode(dilate(dilate(walls, w, h, r0), w, h, rc), w, h, rc);
@@ -107,6 +111,9 @@ function roomsFrom(walls: Uint8Array, w: number, h: number, px: number): FoundRo
       if (y < h - 1) visit(i + w);
     }
     if (touchesEdge || cells.length < minCount || cells.length > maxCount) continue;
+    let inHouse = 0;
+    for (const i of cells) inHouse += house[i];
+    if (inHouse < IN_HOUSE * cells.length) continue;
 
     // zona recortada na sua caixa (com 1 píxel de folga), buracos tapados (texto, móveis soltos)
     const bw = x1 - x0 + 3;
@@ -126,6 +133,41 @@ function roomsFrom(walls: Uint8Array, w: number, h: number, px: number): FoundRo
     out.push({ pts, areaM2: cells.length / (px * px) });
   }
   return out;
+}
+
+/** Contorno exterior da casa: o maior bloco de paredes grossas ligadas (portas fechadas), com o interior tapado. */
+function houseFootprint(walls: Uint8Array, w: number, h: number, rc: number): Uint8Array {
+  const joined = dilate(walls, w, h, rc);
+  const lab = new Int32Array(w * h);
+  const stack = new Int32Array(w * h);
+  let best = 0;
+  let bestSize = 0;
+  let next = 0;
+  for (let s = 0; s < w * h; s++) {
+    if (!joined[s] || lab[s]) continue;
+    next++;
+    let top = 0;
+    let size = 0;
+    stack[top++] = s;
+    lab[s] = next;
+    while (top) {
+      const i = stack[--top];
+      size++;
+      const x = i % w;
+      const y = (i - x) / w;
+      if (x > 0 && joined[i - 1] && !lab[i - 1]) (lab[i - 1] = next), (stack[top++] = i - 1);
+      if (x < w - 1 && joined[i + 1] && !lab[i + 1]) (lab[i + 1] = next), (stack[top++] = i + 1);
+      if (y > 0 && joined[i - w] && !lab[i - w]) (lab[i - w] = next), (stack[top++] = i - w);
+      if (y < h - 1 && joined[i + w] && !lab[i + w]) (lab[i + w] = next), (stack[top++] = i + w);
+    }
+    if (size > bestSize) {
+      bestSize = size;
+      best = next;
+    }
+  }
+  const block = new Uint8Array(w * h);
+  for (let i = 0; i < block.length; i++) block[i] = lab[i] === best ? 1 : 0;
+  return fillHolesLocal(block, w, h);
 }
 
 /** Tapa os buracos de uma região numa grelha pequena: tudo o que não chega à margem pelo exterior. */
