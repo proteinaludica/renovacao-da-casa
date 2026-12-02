@@ -24,6 +24,7 @@ import {
   round,
   scaleFromMeasures,
   snap,
+  simplify,
   splitWithWall,
   translatePts,
   joinAcrossWall,
@@ -63,6 +64,8 @@ import { swingSide } from "@/lib/planSvg";
 import { Icon } from "./icons";
 import { useAutosave } from "./useAutosave";
 import { ObraPanel } from "./ObraPanel";
+import { detectRoom, type Segment } from "@/lib/detectRoom";
+import { loadPlanGray, type PlanGray } from "@/lib/planGray";
 import { DEFAULT_WORKS, withApartDefaults, type Work } from "@/lib/geometry/obra";
 
 type Mode = "ver" | "calibrar" | "divisoes" | "elementos" | "moveis" | "obra";
@@ -126,6 +129,9 @@ export function PlanEditor() {
   const [joinFrom, setJoinFrom] = useState<string | null>(null);
   const [opacity, setOpacity] = useState(0.6);
   const [draft, setDraft] = useState<Pt[] | null>(null);
+  const [detectOn, setDetectOn] = useState(true);
+  const [detecting, setDetecting] = useState(false);
+  const grayRef = useRef<{ url: string; gray: PlanGray } | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [max, setMax] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
@@ -523,7 +529,10 @@ export function PlanEditor() {
     if (act.kind === "pan" && !act.moved) return tapSelect(m);
     if (act.kind === "draw") {
       setDraft(null);
-      if (isTap(act.startScreen)) return tapSelect(m);
+      if (isTap(act.startScreen)) {
+        if (detectOn && !joinFrom && !sel && !hitRoom(m) && !hitEl(m)) return void detectAt(imgPt(s));
+        return tapSelect(m);
+      }
       const pts = rectFromCorners([snap(act.start[0]), snap(act.start[1])], [snap(m[0]), snap(m[1])]);
       const b = bbox(pts);
       if (b.w < MIN_ROOM || b.h < MIN_ROOM) return;
@@ -541,6 +550,72 @@ export function PlanEditor() {
       // ao largar uma porta ou janela perto de uma parede na mesma direção, encaixa nela
       const els = data.els.map((q) => (q.id === act.id && isOpening(q) ? snapOpeningToWall(q, data.rooms, q.ori) : q));
       commit({ ...data, els }, act.before);
+    }
+  }
+
+  /* ---------- Encontrar a divisão com um toque ---------- */
+  async function detectAt(p: { x: number; y: number }) {
+    if (!imgUrl || !scale || detecting) return;
+    setDetecting(true);
+    setAviso("A procurar as paredes…");
+    try {
+      if (grayRef.current?.url !== imgUrl) grayRef.current = { url: imgUrl, gray: await loadPlanGray(imgUrl, plan?.image_w) };
+      const { grid, f } = grayRef.current.gray;
+      const gx = (m: number) => m * sx * f;
+      const gy = (m: number) => m * sy * f;
+      const barriers: Segment[] = [];
+      for (const r of data.rooms)
+        r.pts.forEach((a, i) => {
+          const b = r.pts[(i + 1) % r.pts.length];
+          barriers.push([
+            [gx(a[0]), gy(a[1])],
+            [gx(b[0]), gy(b[1])],
+          ]);
+        });
+      for (const el of data.els) {
+        if (!isOpening(el)) continue;
+        const half = el.w / 2;
+        barriers.push(
+          el.ori === "h"
+            ? [
+                [gx(el.x - half), gy(el.y)],
+                [gx(el.x + half), gy(el.y)],
+              ]
+            : [
+                [gx(el.x), gy(el.y - half)],
+                [gx(el.x), gy(el.y + half)],
+              ],
+        );
+      }
+      const res = detectRoom(grid, { x: p.x * f, y: p.y * f }, { pxPerM: Math.min(sx, sy) * f, barriers });
+      if (!res.ok) {
+        setAviso(
+          res.reason === "aberta"
+            ? "A divisão não está fechada no desenho: a procura escapou por uma abertura larga. Põe uma porta ou um vão nessa abertura (botão Portas) e toca outra vez, ou arrasta para desenhar a divisão à mão."
+            : res.reason === "pequena"
+              ? "Esse espaço tem menos de 1 m². Toca mais ao centro da divisão."
+              : "Tocaste numa linha do desenho. Toca no espaço em branco dentro da divisão.",
+        );
+        return;
+      }
+      const pts = simplify(res.pts.map(([x, y]) => [snap(x / f / sx), snap(y / f / sy)] as Pt));
+      const b = bbox(pts);
+      if (pts.length < 4 || b.w < MIN_ROOM || b.h < MIN_ROOM) {
+        setAviso("Não consegui um contorno com cantos rectos. Arrasta para desenhar a divisão à mão.");
+        return;
+      }
+      const room: Room = { id: newId("r"), name: `Divisão ${rooms.length + 1}`, type: "quarto", pts };
+      commit({ ...dataRef.current, rooms: [...dataRef.current.rooms, room] });
+      setSel({ kind: "room", id: room.id });
+      setAviso(
+        res.closedGap
+          ? "Divisão encontrada. Fechei sozinha uma abertura de porta: confirma as paredes e ajusta-as pelas pegas. Para voltar atrás, carrega em ↶."
+          : "Divisão encontrada. Ajusta as paredes pelas pegas, se for preciso. Para voltar atrás, carrega em ↶.",
+      );
+    } catch (e) {
+      setAviso("Não foi possível procurar as paredes: " + (e instanceof Error ? e.message : String(e)));
+    } finally {
+      setDetecting(false);
     }
   }
 
@@ -1565,6 +1640,12 @@ export function PlanEditor() {
                 Paredes ligadas (a divisão do lado acompanha)
               </label>
             )}
+            {mode === "divisoes" && editable && (
+              <label className="mb-3 flex min-h-[40px] items-center gap-2 text-[14px]">
+                <input type="checkbox" checked={detectOn} onChange={(e) => setDetectOn(e.target.checked)} className="h-5 w-5" />
+                Encontrar a divisão com um toque
+              </label>
+            )}
 
             {mode === "obra" && (
               <ObraPanel
@@ -1677,7 +1758,7 @@ function hint(mode: Mode, hasScale: boolean, locked: boolean, pending: boolean, 
   if (mode === "divisoes")
     return joining
       ? "Toca na divisão a juntar."
-      : "Arrasta para desenhar uma divisão. Toca para selecionar. Arrasta as pegas verdes e vermelhas para ajustar paredes; segura o dedo dentro da divisão e arrasta para a mover inteira.";
+      : "Toca dentro de uma divisão da planta e ela aparece sozinha. Arrasta para desenhar uma divisão à mão. Toca para selecionar. Arrasta as pegas verdes e vermelhas para ajustar paredes; segura o dedo dentro da divisão e arrasta para a mover inteira.";
   if (mode === "elementos") return "Toca numa parede para pôr uma porta ou janela. Arrasta para mover.";
   if (mode === "moveis") return "Escolhe o móvel e toca na planta. Arrasta para mover: encosta sozinho às paredes.";
   return "Arrasta para mover a planta. Dois dedos para aproximar. Toca numa divisão para ver as medidas.";
