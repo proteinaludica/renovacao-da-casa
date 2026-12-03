@@ -191,7 +191,7 @@ export function ProjectView() {
             <p className="text-[14px] text-mut">Orçamentos de empreiteiros: comparar entre si e com as medições da planta.</p>
           </div>
           <Link className="btn" href={`/projetos/${project.id}/renovacao`}>
-            Orçamentos →
+            Orçamentos
           </Link>
         </section>
 

@@ -750,7 +750,7 @@ export function PlanEditor() {
     }
     const next = scaleFromMeasures(parsed);
     if (!next || !plan) {
-      setAviso("Faz pelo menos um traço com 2 toques na planta.");
+      setAviso("Faça pelo menos um traço com 2 toques na planta.");
       return;
     }
     if (parsed.length === 2) {
@@ -789,7 +789,7 @@ export function PlanEditor() {
     floorSave.current.saved = plan?.ceiling_h != null ? Number(plan.ceiling_h) : null;
   }, [plan]);
   function saveFloorH(v: number | null) {
-    if (v != null && (v <= 1 || v >= 10)) return setAviso("O pé direito tem de estar entre 1 e 10 m.");
+    if (v != null && (v <= 1 || v >= 10)) return setAviso("O pé-direito tem de estar entre 1 e 10 m.");
     const val = v == null ? null : Math.round(v * 100) / 100;
     setFloorH(val);
     const fs = floorSave.current;
@@ -799,7 +799,7 @@ export function PlanEditor() {
       const { error } = await supabase().from("plans").update({ ceiling_h: val }).eq("id", planId);
       if (error) {
         setFloorH(fs.saved);
-        setAviso("Não foi possível gravar o pé direito: " + error.message);
+        setAviso("Não foi possível gravar o pé-direito: " + error.message);
       } else fs.saved = val;
     }, 400);
   }
@@ -942,7 +942,7 @@ export function PlanEditor() {
       const n = deleteRoom(selRoom.id);
       if (n) extra = ` e ${n} ${n === 1 ? "móvel" : "móveis"} lá dentro`;
     } else if (selEl) deleteEl(selEl.id);
-    setAviso(`Apagado: ${name}${extra}. Para voltar atrás, carrega em ↶.`);
+    setAviso(`Foi apagado: ${name}${extra}. Para voltar atrás, carregue em ↶.`);
   }
 
   /* ---------- Variantes ---------- */
@@ -1564,13 +1564,13 @@ export function PlanEditor() {
               {/* largura (paredes da esquerda/direita, pegas verdes) × comprimento (paredes de cima/baixo, pegas vermelhas) */}
               <div className="mt-3 flex gap-5">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-mut">Largura</p>
+                  <p className="text-[14px] font-semibold text-mut">Largura</p>
                   <p className="text-[28px] font-extrabold leading-none tracking-tight tabular-nums" style={{ color: DIM_GREEN }}>
                     {fmtNumber(liveBox.w, 2)} m
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-mut">Comprimento</p>
+                  <p className="text-[14px] font-semibold text-mut">Comprimento</p>
                   <p className="text-[28px] font-extrabold leading-none tracking-tight tabular-nums" style={{ color: DIM_RED }}>
                     {fmtNumber(liveBox.h, 2)} m
                   </p>
@@ -1885,11 +1885,11 @@ export function PlanEditor() {
 }
 
 function hint(mode: Mode, hasScale: boolean, locked: boolean, pending: boolean, joining: boolean): string {
-  if (mode === "obra") return "Escreva o pé direito e os preços por m². As contas fazem-se sozinhas.";
+  if (mode === "obra") return "Escreva o pé-direito e os preços por m². As contas fazem-se sozinhas.";
   if (locked) return "Original fixada. Dois dedos para mover e aproximar.";
   if (mode === "calibrar")
     return pending ? "Toque no outro extremo da medida." : "Toque nos 2 extremos de uma medida que conheça (ex.: largura da sala).";
-  if (!hasScale) return "Começa por calibrar a escala.";
+  if (!hasScale) return "Comece por calibrar a escala.";
   if (mode === "divisoes")
     return joining
       ? "Toque na divisão a juntar."

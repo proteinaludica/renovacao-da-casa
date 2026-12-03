@@ -177,8 +177,8 @@ export function ImportPlan({
         )}
         {lowRes && (
           <p className="mt-2 rounded-md bg-yel px-3 py-2 text-[14px]">
-            Resolução baixa: o lado maior tem menos de {LOW_RES_LONG_SIDE} px. As cotas podem ficar ilegíveis. Se tiveres o PDF ou uma
-            imagem maior, usa-a.
+            Resolução baixa: o lado maior tem menos de {LOW_RES_LONG_SIDE} px. As cotas podem ficar ilegíveis. Se tiver o PDF ou uma
+            imagem maior, use-o.
           </p>
         )}
       </div>
@@ -186,8 +186,8 @@ export function ImportPlan({
       {kind === "pdf" && pages.length > 0 && (
         <div>
           <p className="label">
-            Escolhe a página
-            {pdf && pdf.numPages > MAX_PREVIEW_PAGES ? ` (mostro as primeiras ${MAX_PREVIEW_PAGES} de ${pdf.numPages})` : ""}
+            Escolha a página
+            {pdf && pdf.numPages > MAX_PREVIEW_PAGES ? ` (são mostradas as primeiras ${MAX_PREVIEW_PAGES} de ${pdf.numPages})` : ""}
           </p>
           <ul className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {pages.map((p) => (

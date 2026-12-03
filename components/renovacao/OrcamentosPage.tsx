@@ -239,7 +239,7 @@ export function OrcamentosPage() {
                   {measures.map((m) => (
                     <tr key={m.job_id} className="border-t border-rule">
                       <td className="py-1 pr-2">{m.name}</td>
-                      <td className="py-1 text-right">{m.missingH ? <span className="text-mut">falta o pé direito</span> : qtyTxt(m.qty, "m2")}</td>
+                      <td className="py-1 text-right">{m.missingH ? <span className="text-mut">falta o pé-direito</span> : qtyTxt(m.qty, "m2")}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -247,7 +247,7 @@ export function OrcamentosPage() {
               <p className="text-[12px] text-mut">
                 Trabalhos e tipos de divisão do separador «Obra» de cada piso. Liga cada linha do orçamento a um destes trabalhos para comparar
                 quantidades.
-                {noHeight && " Sem pé direito não há área de paredes: ponha-o no separador «Obra»."}
+                {noHeight && " Sem pé-direito não há área de paredes: ponha-o no separador «Obra»."}
               </p>
             </>
           )}
@@ -474,7 +474,7 @@ function QuestionsCard({ quote, name, alerts }: { quote: Quote; name: string; al
           Copiar
         </button>
         {copied === "ok" && <span className="text-[13px] text-mut">Copiado.</span>}
-        {copied === "erro" && <span className="text-[13px] text-mut">Não deu para copiar: seleciona o texto e copia.</span>}
+        {copied === "erro" && <span className="text-[13px] text-mut">Não foi possível copiar. Seleccione o texto e copie-o.</span>}
       </div>
     </div>
   );

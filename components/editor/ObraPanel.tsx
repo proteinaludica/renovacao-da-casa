@@ -202,7 +202,7 @@ export function ObraPanel({
           </div>
         )}
         <div className="flex items-baseline justify-between border-t border-[rgba(15,23,42,.06)] pt-2 tabular-nums">
-          <span className="text-[12px] text-mut">{l.missingH ? "Falta o pé direito" : `${qtyTxt(l.qty, w.base)} × ${eur(l.price)}`}</span>
+          <span className="text-[12px] text-mut">{l.missingH ? "Falta o pé-direito" : `${qtyTxt(l.qty, w.base)} × ${eur(l.price)}`}</span>
           <span className="text-[16px] font-extrabold tracking-tight">{l.missingH ? "—" : eur(l.total)}</span>
         </div>
       </div>
@@ -221,7 +221,7 @@ export function ObraPanel({
           boxShadow: "inset 0 1px 0 rgba(255,255,255,.12), 0 14px 30px -10px rgba(0,0,0,.5)",
         }}
       >
-        <p className="text-[11px] font-bold uppercase tracking-[.08em] text-mut">Orçamento desta versão</p>
+        <p className="text-[14px] font-bold text-mut">Orçamento desta versão</p>
         <p className="mt-1 text-[32px] font-extrabold leading-none tracking-tight tabular-nums">{eur(b.total)}</p>
         <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-ink/80">
           <div>
@@ -243,7 +243,7 @@ export function ObraPanel({
       <section className="flex min-w-0 flex-col gap-2">
         <h3 className="text-[13px] font-bold text-mut">Pé direito do piso</h3>
         <FloorHeight value={floorH} onChange={onFloorH} />
-        {floorH == null && <p className="text-[11px] text-mut">Ainda sem pé direito: escreva-o ou use − / + (começa em 2,60 m).</p>}
+        {floorH == null && <p className="text-[11px] text-mut">Ainda não há pé-direito. Escreva-o ou use − e +. O valor inicial é 2,60 m.</p>}
       </section>
 
       {/* Divisões */}
@@ -265,8 +265,8 @@ export function ObraPanel({
               {r.ceiling_h != null && editable && (
                 <button
                   className="grid h-7 w-7 flex-none place-items-center rounded-full text-[13px] text-mut hover:bg-[rgba(15,23,42,.06)]"
-                  aria-label={`Voltar ao pé direito do piso em ${r.name}`}
-                  title="Voltar ao pé direito do piso"
+                  aria-label={`Voltar ao pé-direito do piso em ${r.name}`}
+                  title="Voltar ao pé-direito do piso"
                   onClick={() => onRoom(r.id, { ceiling_h: null })}
                 >
                   ↺
@@ -291,7 +291,7 @@ export function ObraPanel({
         </ul>
         <p className="text-[11px] leading-snug text-mut">
           Paredes sem portas (2,10 m) nem janelas (1,20 m), pelas faces interiores; exteriores não entram.
-          {!editable && " Para um pé direito diferente numa divisão, abra uma variante."}
+          {!editable && " Para um pé-direito diferente numa divisão, abra uma variante."}
         </p>
       </section>
 

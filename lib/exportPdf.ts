@@ -287,7 +287,7 @@ function confirmList(doc: import("jspdf").jsPDF, input: PdfInput) {
   doc.setFont(fontName, "normal");
   doc.setFontSize(10);
   if (!items.length) {
-    doc.text("Nada marcado. No editor, abre uma porta ou janela e marca «A confirmar na visita».", MARGIN, y);
+    doc.text("Não há nada marcado. No editor, abra uma porta ou uma janela e marque «A confirmar na visita».", MARGIN, y);
   }
   for (const t of items) {
     doc.rect(MARGIN, y - 3.5, 4, 4, "S");
