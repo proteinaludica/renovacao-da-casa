@@ -187,7 +187,7 @@ export function ComparePage() {
                 </p>
                 <table className="w-full max-w-[640px] border-collapse text-[15px] tabular-nums">
                   <thead>
-                    <tr className="text-left text-[12px] text-mut">
+                    <tr className="text-left text-[13px] text-mut">
                       <th className="py-1">Divisão</th>
                       <th className="py-1 text-right">{label(L)}</th>
                       <th className="py-1 text-right">{label(R)}</th>

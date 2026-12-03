@@ -1219,7 +1219,7 @@ export function PlanEditor() {
             <Link href={project ? `/projetos/${project.id}` : "/"} className="truncate text-[15px] font-bold tracking-tight">
               {project?.name ?? "…"}
             </Link>
-            <span className="truncate text-[12px] text-mut">
+            <span className="truncate text-[13px] text-mut">
               {plan?.floor_name ?? "…"} · {scaleTxt} · {saveTxt}
             </span>
           </div>
@@ -1631,7 +1631,7 @@ export function PlanEditor() {
             </button>
           </div>
           <p
-            className={`${max ? "hidden" : "hidden xl:block"} glass pointer-events-none absolute bottom-[76px] left-1/2 max-w-[70%] -translate-x-1/2 rounded-full px-3 py-1 text-center text-[12px] text-ink`}
+            className={`${max ? "hidden" : "hidden xl:block"} glass pointer-events-none absolute bottom-[76px] left-1/2 max-w-[70%] -translate-x-1/2 rounded-full px-3 py-1 text-center text-[13px] text-ink`}
           >
             {hint(mode, !!scale, locked, !!pending, !!joinFrom)}
           </p>
@@ -1719,7 +1719,7 @@ export function PlanEditor() {
                   .filter((g) => furnGroup === "Todos" || g === furnGroup)
                   .map((g) => (
                   <div key={g}>
-                    <p className="mb-1 text-[12px] font-semibold text-mut">{g}</p>
+                    <p className="mb-1 text-[13px] font-semibold text-mut">{g}</p>
                     <div className="flex flex-wrap gap-2">
                       {FURNITURE.filter((f) => f.group === g).map((f) => (
                         <button
@@ -1731,7 +1731,7 @@ export function PlanEditor() {
                           }}
                         >
                           {f.label}
-                          <span className="ml-1 text-[12px] opacity-70">
+                          <span className="ml-1 text-[13px] opacity-70">
                             {fmtNumber(f.w, 2)}×{fmtNumber(f.d, 2)}
                           </span>
                         </button>
@@ -2294,7 +2294,7 @@ function AreasTable({
       <p className="label">{changes ? "Áreas: antes e agora (m²)" : "Áreas (faces interiores, sem paredes)"}</p>
       <table className="w-full border-collapse text-[14px] tabular-nums">
         <thead>
-          <tr className="text-left text-[12px] text-mut">
+          <tr className="text-left text-[13px] text-mut">
             <th className="w-7 py-1" title="Somar">Σ</th>
             <th className="py-1 font-semibold">Divisão</th>
             {changes ? (
@@ -2335,7 +2335,7 @@ function AreasTable({
                 <td className="py-1.5">
                   <span className="mr-2 inline-block h-3 w-3 rounded-sm align-[-1px]" style={{ background: roomFill(r.type) }} />
                   {r.name}
-                  {ch && ch.before == null ? <span className="ml-1 text-[12px]">(nova)</span> : null}
+                  {ch && ch.before == null ? <span className="ml-1 text-[13px]">(nova)</span> : null}
                 </td>
                 {changes ? (
                   <>

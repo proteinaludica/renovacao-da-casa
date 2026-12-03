@@ -113,7 +113,7 @@ export function View3DPage() {
           <Link href={`/projetos/${id}`} className="truncate text-[15px] font-bold tracking-tight">
             {project}
           </Link>
-          <span className="truncate text-[12px] text-mut">
+          <span className="truncate text-[13px] text-mut">
             {floor} · vista 3D · pé-direito {String(height.toFixed(2)).replace(".", ",")} m
           </span>
         </div>
@@ -178,7 +178,7 @@ export function View3DPage() {
           <p className="glass pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full px-4 py-2 text-[14px] font-semibold">{toast}</p>
         )}
 
-        <p className="glass pointer-events-none absolute bottom-[76px] left-1/2 hidden max-w-[80%] -translate-x-1/2 rounded-full px-3 py-1 text-center text-[12px] md:block">
+        <p className="glass pointer-events-none absolute bottom-[76px] left-1/2 hidden max-w-[80%] -translate-x-1/2 rounded-full px-3 py-1 text-center text-[13px] md:block">
           {walk
             ? "Arraste para olhar à volta · toque no chão para andar até lá"
             : "Arraste para rodar · dois dedos para aproximar ou deslocar · toque no chão de uma divisão para entrar"}
