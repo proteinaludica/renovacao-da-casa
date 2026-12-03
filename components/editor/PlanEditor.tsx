@@ -1104,7 +1104,7 @@ export function PlanEditor() {
   const versionsBar =
     variants.length > 0 || rooms.length > 0 ? (
       <>
-        <div className="flex flex-none items-center gap-0.5 rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]" role="tablist" aria-label="Versões">
+        <div className="flex flex-none items-center gap-0.5 rounded-xl bg-[rgba(0,0,0,.06)] p-[3px]" role="tablist" aria-label="Versões">
           {variants.map((v) =>
             renaming === v.id ? (
               <input
@@ -1125,7 +1125,7 @@ export function PlanEditor() {
                 aria-selected={v.id === variantId}
                 onClick={() => switchVariant(v.id)}
                 className={`flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold ${
-                  v.id === variantId ? "bg-paper text-ink shadow-[0_1px_3px_rgba(15,23,42,.18)]" : "text-mut"
+                  v.id === variantId ? "bg-paper text-ink shadow-[0_1px_3px_rgba(0,0,0,.18)]" : "text-mut"
                 }`}
               >
                 {v.is_original && v.locked && <Icon name="lock" size={12} />}
@@ -1159,7 +1159,7 @@ export function PlanEditor() {
             {varMenu && (
               <div className="glass absolute right-0 top-full z-40 mt-2 flex w-[230px] flex-col gap-1 rounded-2xl p-2">
                 <button
-                  className="rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold hover:bg-[rgba(15,23,42,.06)]"
+                  className="rounded-xl px-3 py-2.5 text-left text-[14px] font-semibold hover:bg-[rgba(0,0,0,.06)]"
                   onClick={() => {
                     setVarMenu(false);
                     setRenaming(cur.id);
@@ -1225,7 +1225,7 @@ export function PlanEditor() {
           </div>
           <div className="flex min-w-0 items-center gap-2 overflow-x-auto">{versionsBar}</div>
           {scale && rooms.length > 0 && (
-            <div className="flex flex-none rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]">
+            <div className="flex flex-none rounded-xl bg-[rgba(0,0,0,.06)] p-[3px]">
               <span className="grid h-[34px] w-12 place-items-center rounded-[9px] bg-ink text-[13px] font-bold text-paper">2D</span>
               <Link
                 href={`/projetos/${id}/pisos/${planId}/3d${variantId ? `?v=${variantId}` : ""}`}
@@ -1294,7 +1294,7 @@ export function PlanEditor() {
                 {label}
               </button>
             ))}
-            <span className="mx-1 w-px flex-none bg-[rgba(15,23,42,.1)] lg:mx-auto lg:my-1 lg:h-px lg:w-9" />
+            <span className="mx-1 w-px flex-none bg-[rgba(0,0,0,.1)] lg:mx-auto lg:my-1 lg:h-px lg:w-9" />
             <button className="tool" aria-expanded={layersOpen} aria-pressed={layersOpen} onClick={() => setLayersOpen((o) => !o)}>
               <Icon name="camadas" size={20} />
               Camadas
@@ -1596,7 +1596,7 @@ export function PlanEditor() {
             >
               <Icon name="trash" size={20} />
             </button>
-            <span className="mx-1 h-6 w-px bg-[rgba(15,23,42,.12)]" />
+            <span className="mx-1 h-6 w-px bg-[rgba(0,0,0,.12)]" />
             <button
               className="pill-btn"
               aria-label="Afastar"
@@ -1620,7 +1620,7 @@ export function PlanEditor() {
             >
               <Icon name="plus" size={20} />
             </button>
-            <span className="mx-1 h-6 w-px bg-[rgba(15,23,42,.12)]" />
+            <span className="mx-1 h-6 w-px bg-[rgba(0,0,0,.12)]" />
             <button
               className="pill-btn"
               aria-label={max ? "Sair do ecrã inteiro" : "Planta em ecrã inteiro"}

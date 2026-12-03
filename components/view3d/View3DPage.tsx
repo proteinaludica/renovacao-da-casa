@@ -117,7 +117,7 @@ export function View3DPage() {
             {floor} · vista 3D · pé-direito {String(height.toFixed(2)).replace(".", ",")} m
           </span>
         </div>
-        <div className="flex flex-none items-center gap-0.5 overflow-x-auto rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]" role="tablist" aria-label="Versões">
+        <div className="flex flex-none items-center gap-0.5 overflow-x-auto rounded-xl bg-[rgba(0,0,0,.06)] p-[3px]" role="tablist" aria-label="Versões">
           {rows.map((r) => (
             <button
               key={r.id}
@@ -125,7 +125,7 @@ export function View3DPage() {
               aria-selected={r.id === vid}
               onClick={() => setVid(r.id)}
               className={`flex h-[34px] items-center gap-1.5 whitespace-nowrap rounded-[9px] px-3 text-[13px] font-semibold ${
-                r.id === vid ? "bg-paper text-ink shadow-[0_1px_3px_rgba(15,23,42,.18)]" : "text-mut"
+                r.id === vid ? "bg-paper text-ink shadow-[0_1px_3px_rgba(0,0,0,.18)]" : "text-mut"
               }`}
             >
               {r.is_original && r.locked && <Icon name="lock" size={12} />}
@@ -133,7 +133,7 @@ export function View3DPage() {
             </button>
           ))}
         </div>
-        <div className="flex flex-none rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]">
+        <div className="flex flex-none rounded-xl bg-[rgba(0,0,0,.06)] p-[3px]">
           <Link
             href={`/projetos/${id}/pisos/${planId}`}
             className="grid h-[34px] w-12 place-items-center rounded-[9px] text-[13px] font-bold text-mut"
@@ -203,14 +203,14 @@ export function View3DPage() {
           >
             De cima
           </button>
-          <span className="mx-1 h-6 w-px bg-[rgba(15,23,42,.12)]" />
+          <span className="mx-1 h-6 w-px bg-[rgba(0,0,0,.12)]" />
           <button className={`btn btn-sm ${low ? "btn-pri" : ""}`} aria-pressed={low} onClick={() => setLow((l) => !l)} disabled={!!walk}>
             Paredes baixas
           </button>
           <button className={`btn btn-sm ${textures ? "btn-pri" : ""}`} aria-pressed={textures} onClick={() => setTextures((t) => !t)}>
             Materiais
           </button>
-          <span className="mx-1 h-6 w-px bg-[rgba(15,23,42,.12)]" />
+          <span className="mx-1 h-6 w-px bg-[rgba(0,0,0,.12)]" />
           <button className="btn btn-sm" onClick={saveImage}>
             Guardar imagem
           </button>
