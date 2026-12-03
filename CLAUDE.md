@@ -4,15 +4,17 @@ App «Renovação da casa» (Next.js, na raiz). Pertence à Proteína Lúdica. A
 
 ## Infra (não inventar nem assumir)
 - Vercel: projecto homearch-plantas, ramo de produção main, Root Directory na raiz, funções em dub1.
-- Endereço: plantas.proteinaludica.com. DNS no Squarespace (CNAME «plantas»).
+- Endereço público: proteinaludica.com/renovacao-da-casa/app (o site principal reencaminha para plantas.proteinaludica.com/renovacao-da-casa/app). DNS no Squarespace (CNAME «plantas»).
 - Supabase: projecto «plantas-homearch», eu-west-1. Não escrever a referência nem chaves no repositório (este repositório é público).
 - Variáveis na Vercel: NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Nunca escrever valores.
 - Não tocar na base de dados do Carlo nem na do «criar».
 
 ## Segurança
-- A app não tem contas. Quem tiver o endereço e a chave pública vê, altera e apaga tudo.
-- A protecção da Vercel fica em «All Deployments» até ordem em contrário.
-- Não acrescentar contas nem mudar políticas da base de dados sem pedido.
+- A app tem contas (Supabase Auth): entrada por ligação enviada por email, sem palavra-passe. Sem sessão, a app mostra só o ecrã «Entrar».
+- Versão de ensaio: só os emails da tabela allowed_emails podem criar conta. Os emails acrescentam-se no Supabase, nunca neste repositório.
+- Cada conta vê e altera só o que é seu (regras *_owner_all; os orçamentos seguem o dono do projecto). As imagens ficam em <conta>/<projecto>/<piso>/ no contentor «plantas».
+- A protecção da Vercel está desligada: ligá-la parte o endereço proteinaludica.com/renovacao-da-casa/app.
+- Não mudar políticas da base de dados nem a lista de emails sem pedido.
 - Não fazer merge nem apagar projectos, domínios, ramos ou repositórios sem pedido escrito.
 
 ## Trabalho
