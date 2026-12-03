@@ -59,7 +59,7 @@ function NumField({
 }
 
 /**
- * Pé direito do piso: campo grande com − / + de 5 cm.
+ * Pé-direito do piso: campo grande com − / + de 5 cm.
  * O − / + partem do que está escrito no campo (mesmo antes de sair dele), e cada toque grava logo.
  */
 function FloorHeight({ value, onChange }: { value: number | null; onChange: (v: number | null) => void }) {
@@ -89,7 +89,7 @@ function FloorHeight({ value, onChange }: { value: number | null; onChange: (v: 
       </button>
       <div className="relative min-w-0 flex-1">
         <input
-          aria-label="Pé direito do piso"
+          aria-label="Pé-direito do piso"
           className="field min-h-[44px] pr-8 text-center text-[20px] font-extrabold"
           inputMode="decimal"
           placeholder="2,60"
@@ -178,7 +178,7 @@ export function ObraPanel({
               className="min-h-[38px] py-1 pr-[52px] text-[14px] font-semibold"
               onCommit={(v) => setWork(w.id, { price: v ?? 0 })}
             />
-            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-mut">{unit}</span>
+            <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-mut">{unit}</span>
           </div>
         </div>
         {!apart && (
@@ -188,7 +188,7 @@ export function ObraPanel({
               return (
                 <button
                   key={t.id}
-                  className={`flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold ${
+                  className={`flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold ${
                     on ? "bg-ink text-paper" : "bg-[rgba(0,0,0,.05)] text-mut"
                   }`}
                   aria-pressed={on}
@@ -202,7 +202,7 @@ export function ObraPanel({
           </div>
         )}
         <div className="flex items-baseline justify-between border-t border-[rgba(0,0,0,.06)] pt-2 tabular-nums">
-          <span className="text-[12px] text-mut">{l.missingH ? "Falta o pé-direito" : `${qtyTxt(l.qty, w.base)} × ${eur(l.price)}`}</span>
+          <span className="text-[13px] text-mut">{l.missingH ? "Falta o pé-direito" : `${qtyTxt(l.qty, w.base)} × ${eur(l.price)}`}</span>
           <span className="text-[16px] font-extrabold tracking-tight">{l.missingH ? "—" : eur(l.total)}</span>
         </div>
       </div>
@@ -223,7 +223,7 @@ export function ObraPanel({
       >
         <p className="text-[14px] font-bold text-mut">Orçamento desta versão</p>
         <p className="mt-1 text-[32px] font-extrabold leading-none tracking-tight tabular-nums">{eur(b.total)}</p>
-        <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] text-ink/80">
+        <div className="mt-3 grid grid-cols-3 gap-2 text-[13px] text-ink/80">
           <div>
             <p>Chão</p>
             <p className="text-[15px] font-bold text-ink tabular-nums">{fmtNumber(totFloor, 1)} m²</p>
@@ -239,18 +239,18 @@ export function ObraPanel({
         </div>
       </div>
 
-      {/* Pé direito do piso */}
+      {/* Pé-direito do piso */}
       <section className="flex min-w-0 flex-col gap-2">
-        <h3 className="text-[13px] font-bold text-mut">Pé direito do piso</h3>
+        <h3 className="text-[13px] font-bold text-mut">Pé-direito do piso</h3>
         <FloorHeight value={floorH} onChange={onFloorH} />
-        {floorH == null && <p className="text-[11px] text-mut">Ainda não há pé-direito. Escreva-o ou use − e +. O valor inicial é 2,60 m.</p>}
+        {floorH == null && <p className="text-[13px] text-mut">Ainda não há pé-direito. Escreva-o ou use − e +. O valor inicial é 2,60 m.</p>}
       </section>
 
       {/* Divisões */}
       <section className="flex min-w-0 flex-col gap-2">
         <div className="flex items-baseline justify-between">
           <h3 className="text-[13px] font-bold text-mut">Divisões</h3>
-          <span className="text-[11px] font-semibold text-mut">só se for diferente</span>
+          <span className="text-[13px] font-semibold text-mut">só se for diferente</span>
         </div>
         <ul className="overflow-hidden rounded-2xl border border-[rgba(0,0,0,.07)] bg-paper shadow-[0_1px_2px_rgba(0,0,0,.05),0_8px_20px_-12px_rgba(0,0,0,.2)]">
           {rooms.map((r, i) => (
@@ -258,7 +258,7 @@ export function ObraPanel({
               <span className="h-2.5 w-2.5 flex-none rounded-full" style={{ background: ROOM_TYPES.find((t) => t.id === r.type)?.fill }} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-semibold leading-tight">{r.name}</p>
-                <p className="text-[11px] leading-tight text-mut tabular-nums">
+                <p className="text-[13px] leading-tight text-mut tabular-nums">
                   chão {fmtNumber(qs[i].floor, 1)} · paredes {qs[i].walls == null ? "—" : fmtNumber(qs[i].walls!, 1)} m²
                 </p>
               </div>
@@ -275,7 +275,7 @@ export function ObraPanel({
               <div className="w-[64px] flex-none">
               <NumField
                 key={r.id + String(r.ceiling_h)}
-                label={`Pé direito de ${r.name}`}
+                label={`Pé-direito de ${r.name}`}
                 value={r.ceiling_h ?? null}
                 placeholder={floorH != null ? fmtNumber(floorH, 2) : "—"}
                 disabled={!editable}
@@ -289,7 +289,7 @@ export function ObraPanel({
             </li>
           ))}
         </ul>
-        <p className="text-[11px] leading-snug text-mut">
+        <p className="text-[13px] leading-snug text-mut">
           Paredes sem portas (2,10 m) nem janelas (1,20 m), pelas faces interiores; exteriores não entram.
           {!editable && " Para um pé-direito diferente numa divisão, abra uma variante."}
         </p>
@@ -312,12 +312,12 @@ export function ObraPanel({
               className={`flex flex-col items-center rounded-[9px] py-1.5 leading-tight ${tab === k ? "bg-paper shadow-[0_1px_3px_rgba(0,0,0,.18)]" : "text-mut"}`}
             >
               <span className="text-[13px] font-bold">{label}</span>
-              <span className="text-[11px] tabular-nums text-mut">{eur(v)}</span>
+              <span className="text-[13px] tabular-nums text-mut">{eur(v)}</span>
             </button>
           ))}
         </div>
         {tab === "parte" && (
-          <p className="text-[11px] leading-snug text-mut">
+          <p className="text-[13px] leading-snug text-mut">
             Na planta: {fmtNumber(fx.wardrobeM, 2)} m de roupeiros · {fx.waterPoints} {fx.waterPoints === 1 ? "ponto" : "pontos"} de água.
           </p>
         )}
@@ -335,7 +335,7 @@ export function ObraPanel({
         >
           + {tab === "acab" ? "Acabamento" : "Trabalho à parte"}
         </button>
-        <p className="text-[11px] text-mut">Os preços da obra valem para todas as versões.</p>
+        <p className="text-[13px] text-mut">Os preços da obra valem para todas as versões.</p>
       </section>
     </div>
   );

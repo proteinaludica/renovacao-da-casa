@@ -200,7 +200,7 @@ export function ImportPlan({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.url} alt={`Página ${p.n}`} className="aspect-[3/4] w-full object-contain" />
-                  <span className="block py-1 text-center text-[12px] text-ink">Página {p.n}</span>
+                  <span className="block py-1 text-center text-[13px] text-ink">Página {p.n}</span>
                 </button>
               </li>
             ))}

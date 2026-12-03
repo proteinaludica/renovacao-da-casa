@@ -237,7 +237,7 @@ export function ProjectView() {
                       {pl.source_page ? ` · pág. ${pl.source_page}` : ""}
                       {pl.image_w ? ` · ${pl.image_w} × ${pl.image_h} px` : ""}
                     </p>
-                    {low && <p className="w-fit rounded bg-yel px-2 text-[12px]">Resolução baixa</p>}
+                    {low && <p className="w-fit rounded bg-yel px-2 text-[13px]">Resolução baixa</p>}
                     {renaming === pl.id ? (
                       <form
                         className="mt-1 grid gap-2"

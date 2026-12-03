@@ -244,7 +244,7 @@ export function OrcamentosPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="text-[12px] text-mut">
+              <p className="text-[13px] text-mut">
                 Trabalhos e tipos de divisão do separador «Obra» de cada piso. Liga cada linha do orçamento a um destes trabalhos para comparar
                 quantidades.
                 {noHeight && " Sem pé-direito não há área de paredes: ponha-o no separador «Obra»."}
@@ -288,7 +288,7 @@ export function OrcamentosPage() {
                     <br />
                     Com IVA: <strong>{t.withVat == null ? "por saber" : eur(t.withVat)}</strong>
                   </p>
-                  {n > 0 && <p className="w-fit rounded bg-yel px-2 text-[12px]">{n} alertas</p>}
+                  {n > 0 && <p className="w-fit rounded bg-yel px-2 text-[13px]">{n} alertas</p>}
                   {confirmDel === q.id ? (
                     <div className="mt-1 grid gap-2 rounded-md bg-yel p-2 text-[14px]">
                       <p>Apagar este orçamento?</p>
@@ -371,7 +371,7 @@ export function OrcamentosPage() {
                 </tbody>
               </table>
             </div>
-            <p className="text-[12px] text-mut">
+            <p className="text-[13px] text-mut">
               A amarelo: o que falta num orçamento e existe noutro, e quantidades mais de 10 % diferentes da planta ou entre empreiteiros.
             </p>
           </section>
@@ -420,7 +420,7 @@ function ChapterRows({ ch, quotes }: { ch: ReturnType<typeof compareQuotes>["cha
               return (
                 <td key={i} className={`py-1 pl-2 text-right ${vsPlan || spread ? "bg-yel" : ""}`}>
                   {eur(c.value)}
-                  {c.qty != null && <span className="block text-[11px] text-mut">{qtyTxt(c.qty, c.unit)}</span>}
+                  {c.qty != null && <span className="block text-[13px] text-mut">{qtyTxt(c.qty, c.unit)}</span>}
                 </td>
               );
             })}
