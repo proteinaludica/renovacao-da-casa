@@ -40,6 +40,9 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
   return <SessaoCtx.Provider value={{ sessao, pronto }}>{children}</SessaoCtx.Provider>;
 }
 
+/** Pedido de convite por email, com o assunto preenchido. */
+const PEDIR_CONVITE = "mailto:info@proteinaludica.com?subject=Convite%20para%20a%20Renova%C3%A7%C3%A3o%20da%20casa";
+
 function EcraEntrada() {
   const [email, setEmail] = useState("");
   const [estado, setEstado] = useState<"livre" | "a-enviar" | "enviado">("livre");
@@ -56,7 +59,8 @@ function EcraEntrada() {
     });
     if (error) {
       setEstado("livre");
-      setErro("Não foi possível enviar a ligação. Confirme o email ou tente mais tarde.");
+      // o Supabase dá a mesma resposta a um email sem convite e a uma falha de rede
+      setErro("sem-ligacao");
       return;
     }
     setEstado("enviado");
@@ -82,12 +86,26 @@ function EcraEntrada() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nome@exemplo.pt"
-              className="border rounded px-3 py-2"
+              className="field"
             />
-            <button type="submit" className="site-chip" disabled={estado === "a-enviar"}>
+            <button type="submit" className="btn btn-pri" disabled={estado === "a-enviar"}>
               {estado === "a-enviar" ? "A enviar…" : "Enviar ligação"}
             </button>
-            {erro && <p className="text-sm text-red-700">{erro}</p>}
+            {erro && (
+              <p role="alert" className="text-sm text-yel-s">
+                Não foi possível enviar a ligação. Se o email ainda não tem convite,{" "}
+                <a href={PEDIR_CONVITE} className="underline">
+                  peça-o por email
+                </a>
+                . Se já tem, tente de novo dentro de momentos.
+              </p>
+            )}
+            <p className="text-sm text-mut">
+              Ainda não tem convite?{" "}
+              <a href={PEDIR_CONVITE} className="text-blue underline">
+                Peça-o por email.
+              </a>
+            </p>
           </form>
         )}
       </div>
