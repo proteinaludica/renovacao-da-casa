@@ -145,16 +145,16 @@ export function ObraPanel({
     const opts = apart ? APART_BASE_OPTS : FINISH_BASES;
     const unit = w.base === "verba" ? "€" : w.base === "agua" ? "€/ponto" : `€/${BASE_UNIT[w.base]}`;
     return (
-      <div key={w.id} className="flex min-w-0 flex-col gap-2.5 rounded-2xl border border-[rgba(15,23,42,.07)] bg-paper p-3 shadow-[0_1px_2px_rgba(15,23,42,.05),0_8px_20px_-10px_rgba(15,23,42,.2)]">
+      <div key={w.id} className="flex min-w-0 flex-col gap-2.5 rounded-2xl border border-[rgba(0,0,0,.07)] bg-paper p-3 shadow-[0_1px_2px_rgba(0,0,0,.05),0_8px_20px_-10px_rgba(0,0,0,.2)]">
         <div className="flex items-center gap-2">
           <input
             aria-label="Nome do trabalho"
-            className="min-w-0 flex-1 rounded-lg bg-transparent px-1 py-1 text-[15px] font-bold outline-none focus:bg-[rgba(15,23,42,.05)]"
+            className="min-w-0 flex-1 rounded-lg bg-transparent px-1 py-1 text-[15px] font-bold outline-none focus:bg-[rgba(0,0,0,.05)]"
             defaultValue={w.name}
             onBlur={(e) => e.target.value.trim() && e.target.value !== w.name && setWork(w.id, { name: e.target.value.trim() })}
           />
           <button
-            className="grid h-8 w-8 place-items-center rounded-full text-mut hover:bg-[rgba(15,23,42,.06)] hover:text-neg"
+            className="grid h-8 w-8 place-items-center rounded-full text-mut hover:bg-[rgba(0,0,0,.06)] hover:text-neg"
             aria-label={`Apagar ${w.name}`}
             title="Apagar"
             onClick={() => onWorks(works.filter((q) => q.id !== w.id))}
@@ -189,7 +189,7 @@ export function ObraPanel({
                 <button
                   key={t.id}
                   className={`flex h-7 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-semibold ${
-                    on ? "bg-ink text-paper" : "bg-[rgba(15,23,42,.05)] text-mut"
+                    on ? "bg-ink text-paper" : "bg-[rgba(0,0,0,.05)] text-mut"
                   }`}
                   aria-pressed={on}
                   onClick={() => setWork(w.id, { types: on ? w.types.filter((q) => q !== t.id) : [...w.types, t.id] })}
@@ -201,7 +201,7 @@ export function ObraPanel({
             })}
           </div>
         )}
-        <div className="flex items-baseline justify-between border-t border-[rgba(15,23,42,.06)] pt-2 tabular-nums">
+        <div className="flex items-baseline justify-between border-t border-[rgba(0,0,0,.06)] pt-2 tabular-nums">
           <span className="text-[12px] text-mut">{l.missingH ? "Falta o pé-direito" : `${qtyTxt(l.qty, w.base)} × ${eur(l.price)}`}</span>
           <span className="text-[16px] font-extrabold tracking-tight">{l.missingH ? "—" : eur(l.total)}</span>
         </div>
@@ -252,9 +252,9 @@ export function ObraPanel({
           <h3 className="text-[13px] font-bold text-mut">Divisões</h3>
           <span className="text-[11px] font-semibold text-mut">só se for diferente</span>
         </div>
-        <ul className="overflow-hidden rounded-2xl border border-[rgba(15,23,42,.07)] bg-paper shadow-[0_1px_2px_rgba(15,23,42,.05),0_8px_20px_-12px_rgba(15,23,42,.2)]">
+        <ul className="overflow-hidden rounded-2xl border border-[rgba(0,0,0,.07)] bg-paper shadow-[0_1px_2px_rgba(0,0,0,.05),0_8px_20px_-12px_rgba(0,0,0,.2)]">
           {rooms.map((r, i) => (
-            <li key={r.id} className="flex items-center gap-2 border-t border-[rgba(15,23,42,.06)] px-3 py-2 first:border-t-0">
+            <li key={r.id} className="flex items-center gap-2 border-t border-[rgba(0,0,0,.06)] px-3 py-2 first:border-t-0">
               <span className="h-2.5 w-2.5 flex-none rounded-full" style={{ background: ROOM_TYPES.find((t) => t.id === r.type)?.fill }} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-semibold leading-tight">{r.name}</p>
@@ -264,7 +264,7 @@ export function ObraPanel({
               </div>
               {r.ceiling_h != null && editable && (
                 <button
-                  className="grid h-7 w-7 flex-none place-items-center rounded-full text-[13px] text-mut hover:bg-[rgba(15,23,42,.06)]"
+                  className="grid h-7 w-7 flex-none place-items-center rounded-full text-[13px] text-mut hover:bg-[rgba(0,0,0,.06)]"
                   aria-label={`Voltar ao pé-direito do piso em ${r.name}`}
                   title="Voltar ao pé-direito do piso"
                   onClick={() => onRoom(r.id, { ceiling_h: null })}
@@ -297,7 +297,7 @@ export function ObraPanel({
 
       {/* Trabalhos */}
       <section className="flex min-w-0 flex-col gap-2.5">
-        <div className="grid grid-cols-2 gap-0.5 rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]" role="tablist">
+        <div className="grid grid-cols-2 gap-0.5 rounded-xl bg-[rgba(0,0,0,.06)] p-[3px]" role="tablist">
           {(
             [
               ["acab", "Acabamentos", b.finishes],
@@ -309,7 +309,7 @@ export function ObraPanel({
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={`flex flex-col items-center rounded-[9px] py-1.5 leading-tight ${tab === k ? "bg-paper shadow-[0_1px_3px_rgba(15,23,42,.18)]" : "text-mut"}`}
+              className={`flex flex-col items-center rounded-[9px] py-1.5 leading-tight ${tab === k ? "bg-paper shadow-[0_1px_3px_rgba(0,0,0,.18)]" : "text-mut"}`}
             >
               <span className="text-[13px] font-bold">{label}</span>
               <span className="text-[11px] tabular-nums text-mut">{eur(v)}</span>
