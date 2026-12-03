@@ -114,7 +114,7 @@ export function View3DPage() {
             {project}
           </Link>
           <span className="truncate text-[12px] text-mut">
-            {floor} · vista 3D · pé direito {String(height.toFixed(2)).replace(".", ",")} m
+            {floor} · vista 3D · pé-direito {String(height.toFixed(2)).replace(".", ",")} m
           </span>
         </div>
         <div className="flex flex-none items-center gap-0.5 overflow-x-auto rounded-xl bg-[rgba(15,23,42,.06)] p-[3px]" role="tablist" aria-label="Versões">
@@ -162,7 +162,7 @@ export function View3DPage() {
             walk={walk}
             view={view}
             onWalk={setWalk}
-            onBlocked={() => setToast(walk ? "Há uma parede no caminho: passa por uma porta." : "Toque no chão de uma divisão para entrar.")}
+            onBlocked={() => setToast(walk ? "Há uma parede no caminho. Passe por uma porta." : "Toque no chão de uma divisão para entrar.")}
             onCanvas={(c) => (canvas.current = c)}
           />
           </div>
@@ -170,7 +170,7 @@ export function View3DPage() {
 
         {walk && (
           <div className="glass pointer-events-none absolute left-3 top-3 rounded-[20px] px-5 py-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-mut">Estás em</p>
+            <p className="text-[14px] font-semibold text-mut">Divisão actual</p>
             <p className="text-[24px] font-extrabold tracking-tight">{here?.name ?? "—"}</p>
           </div>
         )}
