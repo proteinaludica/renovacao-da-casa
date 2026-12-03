@@ -213,7 +213,7 @@ export function OrcamentosPage() {
         <section className="card grid gap-3 p-4">
           <h2 className="text-lg font-semibold">Medições da planta</h2>
           {plans.length === 0 ? (
-            <p className="text-[14px] text-mut">Este projecto ainda não tem plantas: os orçamentos comparam-se só entre si.</p>
+            <p className="text-[14px] text-mut">Esta obra ainda não tem plantas. Os orçamentos comparam-se só entre si.</p>
           ) : (
             <>
               <div className="grid gap-2 sm:grid-cols-2">
