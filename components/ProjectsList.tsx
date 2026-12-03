@@ -98,10 +98,6 @@ export function ProjectsList() {
         )}
       </div>
 
-      <p className="rounded-[12px] border-l-[3px] border-yel-s bg-yel/60 px-4 py-3 text-[15px] leading-snug">
-        Versão de ensaio. Qualquer visitante vê, altera e apaga as obras desta lista. Não guarde dados pessoais.
-      </p>
-
       {erro && (
         <p role="alert" className="rounded-[12px] bg-yel px-4 py-3">
           {erro}
