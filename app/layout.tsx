@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import "./globals.css";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { AuthGate, SessaoProvider } from "@/components/AuthGate";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -35,13 +36,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-PT" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
+        <SessaoProvider>
         <Suspense fallback={null}>
           <SiteHeader />
         </Suspense>
-        {children}
+        <AuthGate>{children}</AuthGate>
         <Suspense fallback={null}>
           <SiteFooter />
         </Suspense>
+        </SessaoProvider>
       </body>
     </html>
   );

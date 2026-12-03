@@ -2,12 +2,11 @@
 
 import { BUCKET, supabase } from "./supabase/client";
 
-/** Pasta comum para os ficheiros novos (a app não tem login). */
-export const SHARED_FOLDER = "partilhado";
-
-/** Pasta de um piso no Storage: partilhado/<projeto>/<piso>/. Os pisos antigos continuam na pasta antiga (o caminho está gravado na base de dados). */
-export function planFolder(projectId: string, planId: string): string {
-  return `${SHARED_FOLDER}/${projectId}/${planId}`;
+/** Pasta de um piso no Storage: <conta>/<projeto>/<piso>/. A primeira pasta é a conta, como pedem as regras do Storage. */
+export async function planFolder(projectId: string, planId: string): Promise<string> {
+  const { data } = await supabase().auth.getUser();
+  if (!data.user) throw new Error("Sessão terminada. Entre de novo.");
+  return `${data.user.id}/${projectId}/${planId}`;
 }
 
 export function folderOf(path: string): string {

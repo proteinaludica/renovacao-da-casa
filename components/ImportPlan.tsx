@@ -88,7 +88,7 @@ export function ImportPlan({
     setErro(null);
     try {
       const planId = crypto.randomUUID();
-      const folder = planFolder(projectId, planId);
+      const folder = await planFolder(projectId, planId);
       const ext = kind === "jpg" ? "jpg" : kind;
       const sourcePath = `${folder}/original.${ext}`;
       let image: Blob = file;
