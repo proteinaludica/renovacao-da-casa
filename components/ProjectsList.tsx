@@ -162,17 +162,6 @@ export function ProjectsList() {
               </Link>
             </li>
           ))}
-          <li>
-            <Link
-              href="/projetos/novo"
-              className="flex h-full min-h-[140px] flex-col items-center sm:min-h-[240px] justify-center gap-3 rounded-[20px] border-2 border-dashed border-blue/30 p-6 text-center transition-colors hover:border-blue/60"
-            >
-              <span aria-hidden className="grid h-12 w-12 place-items-center rounded-full bg-blue/15 text-[28px] leading-none text-blue">
-                +
-              </span>
-              <span className="font-semibold">Nova obra</span>
-            </Link>
-          </li>
         </ul>
       )}
     </main>

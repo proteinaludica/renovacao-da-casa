@@ -207,8 +207,9 @@ body {
 .site-header nav ul { display: flex; gap: 24px; list-style: none; align-items: center; margin: 0; padding: 0; }
 .site-header nav a { color: var(--mut); text-decoration: none; font-size: 1.0034rem; transition: color 0.15s ease; }
 .site-header nav a:hover { color: var(--ink); }
-.site-cta { background: var(--blue); color: var(--on-blue) !important; padding: 8px 16px; border-radius: 999px; font-weight: 600; transition: background 0.15s ease; }
-.site-cta:hover { background: var(--blue-2); }
+/* Na app, a acção principal é a da obra: o botão do site fica em contorno, sem verde cheio */
+.site-cta { border: 1px solid rgba(143, 170, 107, 0.35); color: var(--ink) !important; padding: 7px 15px; border-radius: 999px; font-weight: 600; transition: border-color 0.15s ease; }
+.site-cta:hover { border-color: var(--blue); }
 .site-chip {
   display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px;
   border: 1px solid rgba(143, 170, 107, 0.35); border-radius: 999px;

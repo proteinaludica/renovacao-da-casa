@@ -65,3 +65,91 @@ export function parsePtNumber(s: string): number | null {
   const v = Number(norm);
   return Number.isFinite(v) ? v : null;
 }
+
+export type Caixa = { x: number; y: number; w: number; h: number };
+
+/**
+ * Rectângulo onde está o desenho, para a miniatura não mostrar a folha toda.
+ * `cinza` tem um valor de 0 (preto) a 255 (branco) por píxel, linha a linha.
+ * Conta como tinta o píxel mais escuro que `limiar`. As linhas e colunas com tinta
+ * em mais de `moldura` da folha são tratadas como moldura e ignoradas, salvo se ficarem
+ * a menos de `encosto` do desenho (aí são paredes exteriores). Em cada lado,
+ * deixa de fora a fracção `corte` da tinta (marcas soltas) e junta uma margem
+ * `margem` do lado maior. Se o desenho já ocupa quase tudo, devolve a imagem inteira.
+ */
+export function caixaDoDesenho(
+  cinza: ArrayLike<number>,
+  w: number,
+  h: number,
+  {
+    limiar = 200,
+    moldura = 0.7,
+    corte = 0.02,
+    margem = 0.04,
+    encosto = 0.06,
+  }: { limiar?: number; moldura?: number; corte?: number; margem?: number; encosto?: number } = {},
+): Caixa {
+  const inteira = { x: 0, y: 0, w, h };
+  const tinta = (x: number, y: number) => cinza[y * w + x] < limiar;
+  // 1. linhas e colunas de moldura
+  const colMoldura = new Array<boolean>(w).fill(false);
+  const linMoldura = new Array<boolean>(h).fill(false);
+  for (let x = 0; x < w; x++) {
+    let n = 0;
+    for (let y = 0; y < h; y++) if (tinta(x, y)) n++;
+    colMoldura[x] = n > moldura * h;
+  }
+  for (let y = 0; y < h; y++) {
+    let n = 0;
+    for (let x = 0; x < w; x++) if (tinta(x, y)) n++;
+    linMoldura[y] = n > moldura * w;
+  }
+  // 2. tinta do desenho, sem a moldura
+  const colunas = new Array<number>(w).fill(0);
+  const linhas = new Array<number>(h).fill(0);
+  let total = 0;
+  for (let y = 0; y < h; y++) {
+    if (linMoldura[y]) continue;
+    for (let x = 0; x < w; x++) {
+      if (colMoldura[x] || !tinta(x, y)) continue;
+      colunas[x]++;
+      linhas[y]++;
+      total++;
+    }
+  }
+  if (total === 0) return inteira;
+  const limites = (massa: number[]): [number, number] => {
+    const alvo = total * corte;
+    let soma = 0;
+    let ini = 0;
+    while (ini < massa.length - 1 && soma + massa[ini] <= alvo) soma += massa[ini++];
+    soma = 0;
+    let fim = massa.length - 1;
+    while (fim > ini && soma + massa[fim] <= alvo) soma += massa[fim--];
+    return [ini, fim];
+  };
+  let [x0, x1] = limites(colunas);
+  let [y0, y1] = limites(linhas);
+  // linhas longas encostadas ao desenho são paredes, não moldura: entram no corte
+  const perto = encosto * Math.max(w, h);
+  for (let mudou = true; mudou; ) {
+    mudou = false;
+    for (let x = 0; x < w; x++) {
+      if (!colMoldura[x]) continue;
+      if (x < x0 && x0 - x <= perto) (x0 = x), (mudou = true);
+      if (x > x1 && x - x1 <= perto) (x1 = x), (mudou = true);
+    }
+    for (let y = 0; y < h; y++) {
+      if (!linMoldura[y]) continue;
+      if (y < y0 && y0 - y <= perto) (y0 = y), (mudou = true);
+      if (y > y1 && y - y1 <= perto) (y1 = y), (mudou = true);
+    }
+  }
+  const m = Math.round(margem * Math.max(w, h));
+  const ex = Math.max(0, x0 - m);
+  const ey = Math.max(0, y0 - m);
+  const caixa = { x: ex, y: ey, w: Math.min(w, x1 + 1 + m) - ex, h: Math.min(h, y1 + 1 + m) - ey };
+  // corte que pouco ganha: mais vale a folha inteira
+  if (caixa.w * caixa.h > 0.85 * w * h) return inteira;
+  return caixa;
+}
