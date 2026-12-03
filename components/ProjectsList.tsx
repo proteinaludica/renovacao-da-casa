@@ -1,32 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { signedUrls, thumbPathFor } from "@/lib/storage";
-import { fmtEur } from "@/lib/raster";
 import type { Plan, Project } from "@/lib/types";
-import { LogoMark, Lockup } from "./Brand";
 
 type Row = Project & { pisos: number; variantes: number; thumb?: string };
 
-/** «hoje», «ontem», «há 3 dias», «há 2 semanas», ou a data. */
-function quando(iso: string): string {
+/** «Alterada hoje», «Alterada ontem», «Alterada há 3 dias», ou a data. */
+function alterada(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
   const dias = Math.floor((Date.now() - d.getTime()) / 86_400_000);
-  if (dias <= 0) return "hoje";
-  if (dias === 1) return "ontem";
-  if (dias < 7) return `há ${dias} dias`;
-  if (dias < 30) return `há ${Math.floor(dias / 7)} ${dias < 14 ? "semana" : "semanas"}`;
-  return d.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
+  if (dias <= 0) return "Alterada hoje";
+  if (dias === 1) return "Alterada ontem";
+  if (dias < 7) return `Alterada há ${dias} dias`;
+  if (dias < 30) return `Alterada há ${Math.floor(dias / 7)} ${dias < 14 ? "semana" : "semanas"}`;
+  return `Alterada a ${d.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" })}`;
 }
 
-const FEATURES: { t: string; s: string; d: ReactNode }[] = [
-  { t: "Importar", s: "Imagem ou PDF", d: <path d="M12 4v11M7 10l5 5 5-5M5 19h14" /> },
-  { t: "Redesenhar", s: "Paredes e móveis", d: <path d="M4 20V4h16v16zM4 12h7M15 12h5M11 12a4 4 0 0 1 4-4" /> },
-  { t: "Obra", s: "Áreas e orçamento", d: <path d="M5 20h14M7 20V9l5-4 5 4v11M10 14h4" /> },
-  { t: "3D", s: "Entrar nas divisões", d: <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" /> },
+const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+
+/** Folha clara com grelha de pontos, igual à do editor da planta. */
+const FOLHA = "canvas-card relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden";
+const FOLHA_ESTILO = { border: 0, borderBottom: "1px solid var(--rule)", borderRadius: 0 } as const;
+
+const PASSOS = [
+  "Carregue a planta em imagem ou PDF.",
+  "Indique uma medida real, como o comprimento de uma parede.",
+  "Desenhe as divisões e veja as áreas.",
 ];
 
 export function ProjectsList() {
@@ -74,141 +77,108 @@ export function ProjectsList() {
           })),
         );
       } catch (e) {
-        setErro(e instanceof Error ? e.message : String(e));
+        console.error("Erro ao carregar as obras:", e);
+        setErro("Não foi possível carregar as obras. Tente de novo dentro de momentos.");
       }
     })();
   }, []);
 
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 pb-10 pt-5 sm:px-6 sm:pt-8">
-      {/* Cabeçalho: marca à esquerda, o que a app faz e o botão principal à direita */}
-      <section className="glass relative overflow-hidden rounded-[28px] p-6 sm:p-8">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-60"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(29,95,214,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(29,95,214,.07) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-            maskImage: "linear-gradient(90deg, transparent 0%, #000 55%, #000 100%)",
-            WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 55%, #000 100%)",
-          }}
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <Lockup />
-          <div className="flex max-w-md flex-col gap-4 lg:items-end lg:text-right">
-            <p className="text-[16px] leading-snug text-ink/80">
-              Importa a planta, calibra a escala e testa remodelações com as áreas e o orçamento em tempo real.
-            </p>
-            <Link href="/projetos/novo" className="btn btn-pri self-start px-6 text-[17px] lg:self-end" style={{ minHeight: 52, borderRadius: 16 }}>
-              <span className="text-[22px] leading-none">+</span> Novo projecto
-            </Link>
-          </div>
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 pb-12 pt-6 text-[16px] sm:px-6 sm:pt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div>
+          <h1 className="text-[30px] font-bold leading-tight">As suas obras</h1>
+          {rows && rows.length > 0 && <p className="mt-1 text-mut">{plural(rows.length, "obra", "obras")}</p>}
         </div>
+        {/* com a lista vazia, o botão está no cartão «Comece pela planta da casa» */}
+        {!(rows && rows.length === 0) && (
+          <Link href="/projetos/novo" className="btn btn-pri px-6 text-[17px]" style={{ minHeight: 48 }}>
+            Nova obra
+          </Link>
+        )}
+      </div>
 
-        <ul className="relative mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <li key={f.t} className="flex items-center gap-3 rounded-[18px] border border-rule bg-paper/60 p-3 shadow-[0_1px_2px_rgba(15,23,42,.05)]">
-              <span className="grid h-10 w-10 flex-none place-items-center rounded-[12px] bg-blue/15 text-blue">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  {f.d}
-                </svg>
-              </span>
-              <span className="min-w-0 leading-tight">
-                <span className="block truncate font-semibold">{f.t}</span>
-                <span className="block truncate text-[13px] text-mut">{f.s}</span>
-              </span>
-            </li>
+      <p className="rounded-[12px] border-l-[3px] border-yel-s bg-yel/60 px-4 py-3 text-[15px] leading-snug">
+        Versão de ensaio. Qualquer visitante vê, altera e apaga as obras desta lista. Não guarde dados pessoais.
+      </p>
+
+      {erro && (
+        <p role="alert" className="rounded-[12px] bg-yel px-4 py-3">
+          {erro}
+        </p>
+      )}
+
+      {!rows && !erro && (
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="h-[300px] animate-pulse rounded-[20px] bg-paper/60" />
           ))}
         </ul>
-      </section>
+      )}
 
-      {/* Projetos */}
-      <section className="flex flex-col gap-4">
-        <div className="flex items-baseline gap-3 px-1">
-          <h1 className="text-[24px] font-bold tracking-tight">Os seus imóveis</h1>
-          {rows && rows.length > 0 && (
-            <span className="text-[14px] text-mut">
-              {rows.length} {rows.length === 1 ? "projecto" : "projectos"} · {rows.reduce((a, r) => a + r.variantes, 0)} versões
-            </span>
-          )}
-        </div>
-
-        {erro && <p className="rounded-xl bg-yel px-4 py-3">Erro ao carregar: {erro}. Se persistir, a base de dados pode estar em pausa.</p>}
-        {!rows && !erro && (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[0, 1].map((i) => (
-              <li key={i} className="h-[300px] animate-pulse rounded-[24px] bg-paper/50" />
-            ))}
-          </ul>
-        )}
-
-        {rows && (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {rows.map((p, i) => (
-              <li key={p.id} className={`min-w-0 ${i === 0 ? "sm:col-span-2" : ""}`}>
-                <Link
-                  href={`/projetos/${p.id}`}
-                  className={`group flex h-full min-w-0 overflow-hidden ${i === 0 ? "flex-col md:flex-row" : "flex-col"} rounded-[24px] border border-rule bg-paper shadow-[0_1px_2px_rgba(15,23,42,.06),0_18px_40px_-20px_rgba(15,23,42,.3)] transition hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(15,23,42,.06),0_24px_48px_-20px_rgba(15,23,42,.38)] active:scale-[.99]`}
-                >
-                  <div className={`relative flex aspect-[4/3] w-full min-w-0 items-center justify-center overflow-hidden bg-[#F7F8FA] p-4 ${i === 0 ? "md:w-[62%] md:flex-none" : ""}`}>
-                    {p.thumb ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.thumb} alt={`Planta de ${p.name}`} className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] rounded-[10px] object-contain mix-blend-multiply" />
-                    ) : (
-                      <span className="flex flex-col items-center gap-2 text-[13px] text-mut">
-                        <LogoMark size={44} />
-                        Sem planta
-                      </span>
-                    )}
-                    {p.price_eur != null && (
-                      <span className="glass absolute right-3 top-3 rounded-full px-3 py-1 text-[13px] font-semibold">{fmtEur(Number(p.price_eur))}</span>
-                    )}
-                  </div>
-                  <div className={`flex flex-1 flex-col gap-2 p-4 ${i === 0 ? "md:justify-between md:p-5" : ""}`}>
-                    <div>
-                      {i === 0 && <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-blue">Último aberto</p>}
-                      <p className={`font-bold tracking-tight ${i === 0 ? "text-[20px] leading-tight md:line-clamp-2" : "truncate text-[17px]"}`}>{p.name}</p>
-                      {p.address && <p className={`text-[13px] text-mut ${i === 0 ? "mt-1 md:line-clamp-2" : "truncate"}`}>{p.address}</p>}
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
-                      <span className="rounded-full bg-blue/15 px-2.5 py-1 font-semibold text-blue">
-                        {p.pisos} {p.pisos === 1 ? "piso" : "pisos"}
-                      </span>
-                      <span className="rounded-full bg-ink/10 px-2.5 py-1 font-semibold text-ink/70">
-                        {p.variantes} {p.variantes === 1 ? "versão" : "versões"}
-                      </span>
-                      {quando(p.updated_at) && <span className="ml-auto text-mut">Alterado {quando(p.updated_at)}</span>}
-                    </div>
-                    {i === 0 && (
-                      <span className="btn btn-pri mt-2 hidden w-full md:inline-flex" style={{ minHeight: 46, borderRadius: 14 }}>
-                        Continuar →
-                      </span>
-                    )}
-                  </div>
-                </Link>
+      {rows && rows.length === 0 && (
+        <section className="rounded-[20px] border border-rule bg-paper p-6 sm:p-8" aria-labelledby="comecar">
+          <h2 id="comecar" className="text-[24px] font-bold leading-tight">
+            Comece pela planta da casa
+          </h2>
+          <ol className="mt-5 grid gap-4">
+            {PASSOS.map((p, i) => (
+              <li key={p} className="flex items-start gap-3">
+                <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-blue/15 font-semibold text-blue">{i + 1}</span>
+                <span className="pt-1">{p}</span>
               </li>
             ))}
-            <li>
+          </ol>
+          <Link href="/projetos/novo" className="btn btn-pri mt-6 px-6 text-[17px]" style={{ minHeight: 48 }}>
+            Nova obra
+          </Link>
+        </section>
+      )}
+
+      {rows && rows.length > 0 && (
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {rows.map((p) => (
+            <li key={p.id} className="min-w-0">
               <Link
-                href="/projetos/novo"
-                className="flex h-full min-h-[260px] flex-col items-center justify-center gap-3 rounded-[24px] border-2 border-dashed border-blue/25 bg-paper/40 p-6 text-center transition hover:border-blue/50 hover:bg-paper/70"
+                href={`/projetos/${p.id}`}
+                className="flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-rule bg-paper transition-colors hover:border-blue/60"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-blue/15 text-[30px] leading-none text-blue">+</span>
-                <span className="font-semibold">Novo imóvel</span>
-                <span className="max-w-[220px] text-[13px] text-mut">Um projecto por imóvel. Importe a planta em imagem ou PDF.</span>
+                <div className={FOLHA} style={FOLHA_ESTILO}>
+                  {p.thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={p.thumb} alt={`Planta de ${p.name}`} className="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] object-contain mix-blend-multiply" />
+                  ) : (
+                    <span className="text-[15px] font-semibold" style={{ color: "var(--bg)", opacity: 0.6 }}>
+                      Sem planta
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col gap-1 p-4">
+                  <p className="line-clamp-2 text-[19px] font-bold leading-snug">{p.name}</p>
+                  {p.address && <p className="truncate text-[15px] text-mut">{p.address}</p>}
+                  <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-2 text-[15px] text-mut">
+                    <span>
+                      {plural(p.pisos, "piso", "pisos")} e {plural(p.variantes, "versão", "versões")}
+                    </span>
+                    {alterada(p.updated_at) && <span>{alterada(p.updated_at)}</span>}
+                  </div>
+                </div>
               </Link>
             </li>
-          </ul>
-        )}
-      </section>
-
-      {/* Assinatura, como na Home App */}
-      <footer className="flex flex-col items-center gap-2 pt-8 text-center">
-        <LogoMark size={48} />
-        <span className="text-[22px] font-bold tracking-tight">Renovação da casa</span>
-        <span className="text-[11px] font-medium uppercase tracking-[0.38em] text-mut">Proteína Lúdica</span>
-      </footer>
+          ))}
+          <li>
+            <Link
+              href="/projetos/novo"
+              className="flex h-full min-h-[140px] flex-col items-center sm:min-h-[240px] justify-center gap-3 rounded-[20px] border-2 border-dashed border-blue/30 p-6 text-center transition-colors hover:border-blue/60"
+            >
+              <span aria-hidden className="grid h-12 w-12 place-items-center rounded-full bg-blue/15 text-[28px] leading-none text-blue">
+                +
+              </span>
+              <span className="font-semibold">Nova obra</span>
+            </Link>
+          </li>
+        </ul>
+      )}
     </main>
   );
 }

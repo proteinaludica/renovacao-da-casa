@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { folderOf, removeFolder, signedUrls, thumbPathFor } from "@/lib/storage";
-import { fmtEur, isLowRes } from "@/lib/raster";
+import { isLowRes } from "@/lib/raster";
 import type { Plan, Project } from "@/lib/types";
 import { ImportPlan } from "./ImportPlan";
 import { ProjectForm } from "./ProjectForm";
@@ -148,20 +148,12 @@ export function ProjectView() {
             <div className="flex flex-wrap items-start gap-3">
               <div className="min-w-0 flex-1">
                 <h1 className="text-xl font-bold">{project.name}</h1>
-                <p className="text-[14px] text-mut">
-                  {[project.address, project.price_eur != null ? fmtEur(Number(project.price_eur)) : null].filter(Boolean).join(" · ") ||
-                    "Sem morada nem preço"}
-                </p>
-                {project.listing_url && (
-                  <a href={project.listing_url} target="_blank" rel="noreferrer" className="text-[14px] text-blue underline">
-                    Ver anúncio
-                  </a>
-                )}
+                {project.address && <p className="text-[14px] text-mut">{project.address}</p>}
                 {project.notes && <p className="mt-2 whitespace-pre-wrap text-[14px]">{project.notes}</p>}
               </div>
               {confirmDelete === "projeto" ? (
                 <div className="grid w-full gap-2 rounded-md bg-yel p-3 text-[14px]">
-                  <p>Apagar o projecto, com todos os pisos e ficheiros? Não dá para desfazer.</p>
+                  <p>Apagar a obra, com todos os pisos e ficheiros? Não é possível desfazer.</p>
                   <div className="flex gap-2">
                     <button className="btn btn-danger" onClick={deleteProject} disabled={busy}>
                       {busy ? "A apagar…" : "Sim, apagar"}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { fmtNumber, parsePtNumber } from "@/lib/raster";
 import type { Project } from "@/lib/types";
 
 export type ProjectInput = Pick<Project, "name" | "address" | "listing_url" | "price_eur" | "notes">;
@@ -19,8 +18,6 @@ export function ProjectForm({
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [address, setAddress] = useState(initial?.address ?? "");
-  const [url, setUrl] = useState(initial?.listing_url ?? "");
-  const [price, setPrice] = useState(initial?.price_eur != null ? fmtNumber(Number(initial.price_eur), 0) : "");
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [busy, setBusy] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -28,20 +25,14 @@ export function ProjectForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErro(null);
-    const priceN = price.trim() ? parsePtNumber(price) : null;
-    if (price.trim() && priceN == null) {
-      setErro("O preço não é um número válido.");
-      return;
-    }
-    let link = url.trim();
-    if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
     setBusy(true);
     try {
       await onSubmit({
         name: name.trim(),
         address: address.trim() || null,
-        listing_url: link || null,
-        price_eur: priceN,
+        // o anúncio e o preço vinham do HomeArch: já não se pedem, mas os valores guardados ficam como estão
+        listing_url: initial?.listing_url ?? null,
+        price_eur: initial?.price_eur ?? null,
         notes: notes.trim() || null,
       });
     } catch (err) {
@@ -54,7 +45,7 @@ export function ProjectForm({
     <form onSubmit={submit} className="grid gap-3">
       <div>
         <label className="label" htmlFor="pname">
-          Nome do imóvel *
+          Nome da obra *
         </label>
         <input
           id="pname"
@@ -63,7 +54,7 @@ export function ProjectForm({
           maxLength={200}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Ex.: T3 Beco Madureira"
+          placeholder="Ex.: Casa do Dr. Silva"
         />
       </div>
       <div>
@@ -71,27 +62,6 @@ export function ProjectForm({
           Morada
         </label>
         <input id="paddr" className="field" value={address} onChange={(e) => setAddress(e.target.value)} />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-[1fr_180px]">
-        <div>
-          <label className="label" htmlFor="purl">
-            Link do anúncio
-          </label>
-          <input id="purl" className="field" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" />
-        </div>
-        <div>
-          <label className="label" htmlFor="pprice">
-            Preço (€)
-          </label>
-          <input
-            id="pprice"
-            className="field text-right"
-            inputMode="decimal"
-            value={price}
-            onChange={(e) => setPrice(e.target.value)}
-            placeholder="700 000"
-          />
-        </div>
       </div>
       <div>
         <label className="label" htmlFor="pnotes">

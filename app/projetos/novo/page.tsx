@@ -9,12 +9,12 @@ export default function NovoProjetoPage() {
   const router = useRouter();
   return (
     <>
-      <TopBar crumbs={[{ label: "Novo projecto" }]} />
+      <TopBar crumbs={[{ label: "Nova obra" }]} />
       <main className="mx-auto w-full max-w-2xl flex-1 p-4">
-        <h1 className="mb-4 text-xl font-bold">Novo projecto</h1>
+        <h1 className="mb-4 text-xl font-bold">Nova obra</h1>
         <div className="card p-4">
           <ProjectForm
-            submitLabel="Criar projecto"
+            submitLabel="Criar obra"
             onCancel={() => router.push("/")}
             onSubmit={async (v) => {
               const { data, error } = await supabase().from("projects").insert(v).select("id").single();
