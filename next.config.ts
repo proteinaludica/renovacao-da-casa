@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     return [
       // A raiz de plantas.proteinaludica.com leva à app.
       { source: "/", destination: basePath, permanent: false, basePath: false },
-      // A app deixou de ter login: links antigos para /entrar vão para o início.
+      // A entrada é feita no próprio ecrã da app: links para /entrar vão para o início.
       { source: "/entrar", destination: "/", permanent: false },
     ];
   },

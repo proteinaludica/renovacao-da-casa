@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { useSessao } from "./AuthGate";
+import { supabase } from "@/lib/supabase/client";
 
 /* Cabeçalho e rodapé iguais aos de proteinaludica.com (página /renovacao-da-casa).
    Os endereços são absolutos, para funcionarem também em plantas.proteinaludica.com. */
@@ -21,12 +23,27 @@ function emEcraInteiro(path: string) {
   return /\/pisos\/[^/]+(\/3d)?\/?$/.test(path);
 }
 
-/** Lugar do futuro início de sessão. Ainda não há contas: o botão está desactivado. */
+/** Com sessão, mostra «Sair». Sem sessão, leva ao ecrã de entrada da app. */
 function ChipEntrar({ className = "" }: { className?: string }) {
+  const sessao = useSessao();
+  if (sessao) {
+    return (
+      <button
+        type="button"
+        className={`site-chip ${className}`}
+        onClick={async () => {
+          await supabase().auth.signOut();
+          window.location.href = `${BASE}/`;
+        }}
+      >
+        Sair
+      </button>
+    );
+  }
   return (
-    <button type="button" className={`site-chip ${className}`} disabled aria-disabled="true" title="Em breve">
+    <a className={`site-chip ${className}`} href={`${BASE}/`}>
       Entrar
-    </button>
+    </a>
   );
 }
 
